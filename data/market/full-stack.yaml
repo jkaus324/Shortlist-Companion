@@ -1,0 +1,183 @@
+role: "Full Stack"
+role_id: full-stack
+mined:
+  postings_analyzed: 20
+  sources: [greenhouse, lever, ashby]
+  note: "Fetched from public ATS boards; a market snapshot, not a fixed truth. The 'Full Stack' query pulled a backend-heavy, senior/staff batch (11 of 20 are Robinhood, mostly senior infra/platform/reliability roles) — only ~30% of postings explicitly require frontend/React work, so 'full stack' here reads as backend-leaning ownership across a system, not UI+API parity. The whole batch is fintech-dominated (Stripe, Robinhood, Ramp, Spotify Financial Eng) even where the role itself needs no finance-domain knowledge. Seniority skews well above the SDE-1/2 target persona."
+seniority:
+  typical_years: "5+"        # batch skews senior/staff; spread runs from intern/1yr (JD11, JD20) to 9+ (JD2). Quote-backed: JD3 "3+ years", JD7 "5+ years", JD9 "5+ years", JD16 "5+ years", JD4 "2–12+ years", JD2 "9+ years". Only JD8 (2+), JD3/JD12 (3+), JD11 (intern), JD20 (1yr) sit near a switcher's level.
+  scope_signals:
+    - "Own infrastructure components end to end, including requirements definition, architectural design, implementation, deployment, production support"
+    - "work effectively across the stack from top to bottom, comfortably navigating codebases with different languages and tools"
+    - "Take full responsibility for complex projects from design to deployment, working independently with limited supervision"
+    - "the technical anchor across reporting dashboards, inbound graph ingestion, and outbound data delivery"
+requirements:
+  - name: "Cross-functional collaboration"
+    kind: competency
+    frequency: 18
+    pct: 90
+    tier: table-stakes
+    variants: ["partner with cross-functional teams", "collaborate with PMs and designers", "work across team boundaries", "cross-functional stakeholders"]
+    example: "\"Partner closely with Finance, Product, and Engineering teams to translate accounting requirements into reliable, scalable technical solutions.\""
+  - name: "Backend / server-side development"
+    kind: skill
+    frequency: 18
+    pct: 90
+    tier: table-stakes
+    variants: ["backend services", "server-side systems", "backend/server languages", "backend development"]
+    example: "\"Expertise in one or more backend/server languages (e.g., Java, Kotlin, C++, etc.) and experience designing and scaling high-quality, high-traffic backend services.\""
+  - name: "Distributed / scalable systems"
+    kind: skill
+    frequency: 18
+    pct: 90
+    tier: table-stakes
+    variants: ["large-scale distributed systems", "scalable", "high-traffic", "highly available", "systems that support millions of users"]
+    example: "\"Design and build large-scale, distributed data systems - both batch and real-time processing.\""
+  - name: "System design & architecture"
+    kind: competency
+    frequency: 18
+    pct: 90
+    tier: table-stakes
+    variants: ["architecture and design", "design patterns", "architect and build", "design systems", "make early architectural choices"]
+    example: "\"Contribute to the design and architecture of the next generation of Stripe's infrastructure, to meet the high-growth needs of our company and customers for years to come.\""
+  - name: "End-to-end ownership"
+    kind: competency
+    frequency: 18
+    pct: 90
+    tier: table-stakes
+    variants: ["own end to end", "full ownership", "own the entire development lifecycle", "from design to launch", "own and solve problems from end-to-end"]
+    example: "\"Own infrastructure components end to end, including requirements definition, architectural design, implementation, deployment, production support, and continuous improvement.\""
+  - name: "Production operations / on-call / observability"
+    kind: competency
+    frequency: 16
+    pct: 80
+    tier: table-stakes
+    variants: ["own code in production", "on-call rotation", "incident response", "monitoring and observability", "operational mindset", "reliability"]
+    example: "\"Own code in production and debug issues in a large-scale distributed system.\""
+  - name: "Programming language proficiency (often language-agnostic)"
+    kind: skill
+    frequency: 10
+    pct: 50
+    tier: common
+    variants: ["strong coding skills in any language", "language-agnostic", "learned on the job", "proficient in at least one backend language", "more interested in what you've built than what you used"]
+    example: "\"Strong coding skills in any programming language (we understand new languages can be learned on the job, so our interview process is language-agnostic).\""
+  - name: "Mentorship / technical leadership"
+    kind: seniority
+    frequency: 9
+    pct: 45
+    tier: common
+    variants: ["mentor engineers", "lead a team", "technical leader or team lead", "raise the technical bar", "influence technical direction"]
+    example: "\"Mentor senior and intermediate engineers through design reviews, pairing, and code review.\""
+  - name: "Databases / data modeling"
+    kind: skill
+    frequency: 8
+    pct: 40
+    tier: common
+    variants: ["data models", "PostgreSQL", "DynamoDB", "database sharding", "Snowflake/Databricks/BigQuery", "storage systems"]
+    example: "\"You have experience designing data models that enable accurate, high-volume financial processes.\""
+  - name: "API design / integrations"
+    kind: skill
+    frequency: 8
+    pct: 40
+    tier: common
+    variants: ["build APIs", "RESTful APIs", "third-party integrations", "APIs for data access", "integrations with external systems"]
+    example: "\"Build elegant APIs and user experiences that enable merchants to run and scale their businesses on top of Stripe.\""
+  - name: "Data pipelines / streaming"
+    kind: skill
+    frequency: 7
+    pct: 35
+    tier: common
+    variants: ["data pipelines", "batch and real-time", "Spark", "Flink", "Beam/Scio", "Kafka", "ingestion", "streaming/CDC"]
+    example: "\"You are experienced with Scala or Java and at least one distributed data processing framework such as Scio, Apache Beam, Spark, or Flink.\""
+  - name: "Code review / testing / engineering hygiene"
+    kind: competency
+    frequency: 7
+    pct: 35
+    tier: common
+    variants: ["code reviews", "automated testing", "tested pull requests", "continuous delivery", "release processes"]
+    example: "\"Contribute to engineering best practices through continuous delivery, automated testing, monitoring, and thoughtful code reviews.\""
+  - name: "AI/ML / LLM / GenAI"
+    kind: skill
+    frequency: 7
+    pct: 35
+    tier: common
+    variants: ["LLM orchestration", "machine learning models", "GenAI", "ML pipelines", "AI-native", "AI agents / MCP"]
+    example: "\"integrating large language models into production-grade services that are reliable, performant, and safe.\""
+  - name: "Frontend development (React / modern JS / UI)"
+    kind: skill
+    frequency: 6
+    pct: 30
+    tier: common
+    variants: ["React", "React Native", "Next.js", "modern frontend technologies", "HTML/CSS/JavaScript", "user-facing experiences"]
+    example: "\"Strong skills in React, CSS and modern frameworks (we use Next.js and Tailwind).\""
+  - name: "Cloud platforms (AWS / GCP / Kubernetes / serverless)"
+    kind: skill
+    frequency: 6
+    pct: 30
+    tier: common
+    variants: ["AWS", "Google Cloud Platform", "Kubernetes", "serverless architectures", "cloud environments"]
+    example: "\"You have experience building and operating services in cloud environments such as AWS and Kubernetes.\""
+  - name: "Fintech / payments / financial-services domain"
+    kind: domain
+    frequency: 5
+    pct: 25
+    tier: differentiator
+    variants: ["payments", "financial data", "credit card & banking", "crypto exchange", "regulated data domains"]
+    example: "\"Experience working within financial, accounting, or other regulated data domains is a plus.\""
+  - name: "CS degree (Bachelor's / Master's)"
+    kind: credential
+    frequency: 5
+    pct: 25
+    tier: differentiator
+    variants: ["Bachelor's in CS", "Master's degree", "CS/EE", "or equivalent experience", "related discipline"]
+    example: "\"9+ years of relevant industry experience with a Bachelor's and/or Master's degree in CS/EE, or equivalent experience.\""
+  - name: "Communication (written & verbal)"
+    kind: competency
+    frequency: 5
+    pct: 25
+    tier: differentiator
+    variants: ["excellent communication", "written and verbal", "stellar communication skills", "communicate status clearly"]
+    example: "\"Excellent communication skills, both written and verbal.\""
+  - name: "CS fundamentals (data structures & algorithms)"
+    kind: competency
+    frequency: 4
+    pct: 20
+    tier: differentiator
+    variants: ["CS fundamentals", "data structures, algorithms, and software design", "strong foundation in algorithms"]
+    example: "\"Strong computer science fundamentals, including data structures, algorithms, and software design.\""
+  - name: "Java"
+    kind: skill
+    frequency: 4
+    pct: 20
+    tier: differentiator
+    variants: ["Java", "Scala or Java", "Java, Kotlin, C++", "Python, Go, or Java"]
+    example: "\"You are experienced with Scala or Java and at least one distributed data processing framework such as Scio, Apache Beam, Spark, or Flink.\""
+  - name: "C++ / Rust (systems languages)"
+    kind: skill
+    frequency: 3
+    pct: 15
+    tier: differentiator
+    variants: ["C++", "Rust", "C/C++ or Rust", "systems programming language"]
+    example: "\"2+ years of recent professional experience with C++ or Rust.\""
+table_stakes:
+  - "Cross-functional collaboration"
+  - "Backend / server-side development"
+  - "Distributed / scalable systems"
+  - "System design & architecture"
+  - "End-to-end ownership"
+  - "Production operations / on-call / observability"
+differentiators:
+  - "Fintech / payments / financial-services domain"
+  - "CS degree (Bachelor's / Master's)"
+  - "Communication (written & verbal)"
+  - "CS fundamentals (data structures & algorithms)"
+  - "Java"
+  - "C++ / Rust (systems languages)"
+missing_from_resume_hints:
+  - "Does a bullet show one feature carried across the stack to production — UI through API to a running deploy — not just 'worked on frontend' and 'worked on backend' as separate tasks? End-to-end ownership is the single most-cited signal (90%)."
+  - "Is there backend depth on a real distributed / high-traffic system (scale numbers, latency, throughput), not just a CRUD service? 90% of postings frame the work as large-scale/distributed."
+  - "Does the resume show the operational tail — on-call, monitoring/alerts, an incident handled, a rollback — given 80% of postings ask for production ownership? This is where service-company candidates most often have nothing to show."
+  - "Beware the label: only 30% of these 'full stack' postings require React/frontend. For a backend-leaning target, don't over-index the resume on UI work; for a genuine UI role (Ramp/Airbnb-logging type), a portfolio and component-library evidence matter."
+  - "Seniority gap: this batch skews 5+/staff. A 1–5yr switcher should target the few junior-friendly reqs (2+ / 3+ yrs, intern) and lead with ownership + scale evidence rather than years."
+  - "Does the resume echo the market's language-agnostic framing (50%: 'what you built, not what you used')? A service-company stack (Java/Spring, etc.) is fine — show the system and the impact, not the brand-name tools."
+  - "Is scale/impact quantified? The scope language is heavy ('millions of users', 'hundreds of services', 'high-volume') — a bullet without a number reads junior against this batch. Use [[ASK: …]] where the user hasn't given the metric."

@@ -1,0 +1,124 @@
+meta:
+  id: full-stack
+  persona: "Experienced full-stack hiring screener reading Full Stack Developer applicants (1-5 yrs), judging whether they truly own both tiers or lean on one"
+  scale: 10
+  version: "1-draft"
+weights:
+  end_to_end_ownership: 0.30
+  technical_breadth_depth: 0.25
+  impact_quantification: 0.20
+  system_design_judgment: 0.15
+  code_communication_hygiene: 0.10
+dimensions:
+  - id: end_to_end_ownership
+    label: "End-to-end ownership"
+    measures: "Did they ship a feature across frontend, backend, and deploy — owning it from request to production, not just touching one slice?"
+    bands:
+      - range: [0, 3]
+        descriptor: "Single-tier only. Work reads as UI-only or API-only; no evidence they carried anything past their layer."
+        example: "Built React components from Figma designs handed off by the backend team."
+      - range: [4, 6]
+        descriptor: "Touches both tiers but as separate tasks; no bullet shows one feature carried from UI through API to a running deployment."
+        example: "Worked on frontend features and also fixed some backend bugs in the Node service."
+      - range: [7, 8]
+        descriptor: "Owned at least one feature across both tiers with a clear handoff to production (built the UI, the endpoint behind it, and shipped it)."
+        example: "Built the saved-search feature end to end: React UI, the /searches CRUD API in Express, the Postgres table, and the CI deploy to staging then prod."
+      - range: [9, 10]
+        descriptor: "Repeated end-to-end ownership including operational tail — monitoring, on-call, rollback, or iterating on the live feature post-launch."
+        example: "Owned checkout redesign from React flow through the payments API to deploy; added CloudWatch alarms, handled the launch-day rollback, and iterated over 3 releases on live traffic."
+    evidence_required: "Quote the single bullet that best shows one feature carried across both tiers to production, or state that no such bullet exists."
+  - id: technical_breadth_depth
+    label: "Technical breadth & depth"
+    measures: "Are they credible in BOTH tiers with real depth somewhere, versus a superficial tour of a long tool list?"
+    bands:
+      - range: [0, 3]
+        descriptor: "Tool laundry list with no depth, or depth in one tier and nothing credible in the other."
+        example: "Skills: React, Angular, Vue, Node, Django, Rails, Spring, Go, Kubernetes, GraphQL, MongoDB, Redis, AWS."
+      - range: [4, 6]
+        descriptor: "Genuine work in both tiers but all surface-level CRUD; no bullet shows going deep on anything (perf, concurrency, complex state, data modeling)."
+        example: "Built REST endpoints in Node and connected them to React pages using Redux for state."
+      - range: [7, 8]
+        descriptor: "Credible in both tiers with real depth in at least one — a hard problem solved, not just wired together."
+        example: "Cut a React list from 4s to under 400ms by virtualizing 10k rows and memoizing selectors; on the backend, added Redis caching that dropped the product API's p95 from 900ms to 120ms."
+      - range: [9, 10]
+        descriptor: "Deep in one tier and clearly non-trivial in the other, with evidence of understanding the internals (why, not just what)."
+        example: "Diagnosed a Node event-loop stall under load (blocking crypto), moved it to a worker pool, and rebuilt the client's optimistic-update cache to reconcile with server state on reconnect."
+    evidence_required: "Name the tier where real depth is demonstrated and quote it; state whether the other tier is credible or only listed."
+  - id: impact_quantification
+    label: "Impact & quantification"
+    measures: "Do bullets carry users/perf/scale/business numbers, or are they activity descriptions with no magnitude?"
+    bands:
+      - range: [0, 3]
+        descriptor: "Activity-only. 'Worked on', 'responsible for', 'developed' — no numbers, no outcomes anywhere."
+        example: "Responsible for developing new features and fixing bugs in the web application."
+      - range: [4, 6]
+        descriptor: "Outcomes gestured at but unquantified, or numbers are vanity (commits, lines, tickets) not user/perf/business value."
+        example: "Improved the performance of the dashboard and closed over 50 Jira tickets."
+      - range: [7, 8]
+        descriptor: "Most bullets quantified with credible, self-attributed metrics tied to users, latency, or throughput."
+        example: "Reduced page load from 3.2s to 1.1s for ~40k daily users by code-splitting and lazy-loading routes."
+      - range: [9, 10]
+        descriptor: "Every bullet quantified with baseline, delta, and scale that maps to business value."
+        example: "Rebuilt the search backend on Elasticsearch, cutting p99 from 1.4s to 180ms across 2M queries/day and lifting search-to-purchase conversion 6%."
+    evidence_required: "Quote the strongest quantified bullet and the weakest activity-only bullet you found."
+  - id: system_design_judgment
+    label: "System design & judgment"
+    measures: "Is there evidence of architecture decisions, tradeoffs, data modeling, or API design — not just feature assembly?"
+    bands:
+      - range: [0, 3]
+        descriptor: "No design signal; work reads as filling in tickets against an architecture someone else owned."
+        example: "Added fields to existing forms and endpoints as specified in the tickets."
+      - range: [4, 6]
+        descriptor: "Made local structural choices (component structure, an endpoint shape) but no evidence of a tradeoff weighed or a schema/contract designed."
+        example: "Organized the React app into reusable components and created the API routes for the feature."
+      - range: [7, 8]
+        descriptor: "Designed a schema, API contract, or module boundary with a stated reason; shows awareness of a tradeoff."
+        example: "Designed the notifications schema and a paginated cursor-based API, choosing cursors over offset to keep it stable under high write volume."
+      - range: [9, 10]
+        descriptor: "Owns a non-trivial design decision with an explicit tradeoff and consequence — chose an approach, named the alternative, and lived with the result."
+        example: "Chose event-driven sync over a nightly batch for inventory (SQS + idempotent consumers), accepting eventual-consistency complexity to kill a 12h staleness window; documented the ADR the team still follows."
+    evidence_required: "Quote the bullet showing the clearest design decision and state whether a tradeoff or alternative is named."
+  - id: code_communication_hygiene
+    label: "Code communication & hygiene"
+    measures: "Are bullets clear and specific, and is the resume cleanly ATS-parseable?"
+    bands:
+      - range: [0, 3]
+        descriptor: "Vague, jargon-stuffed, or buzzword bullets; and/or ATS-hostile format (multi-column, tables, graphics, missing dates) that will mis-parse."
+        example: "Leveraged cutting-edge synergistic technologies to deliver robust scalable solutions."
+      - range: [4, 6]
+        descriptor: "Understandable but generic bullets that could describe anyone; format mostly parseable but tools rarely tied to the work."
+        example: "Developed and maintained web applications using modern frameworks and best practices."
+      - range: [7, 8]
+        descriptor: "Specific, verb-led bullets naming the tech and the result; clean single-column, dated, ATS-safe layout."
+        example: "Built a TypeScript React + Node ticketing tool used by 200 support agents, with role-based auth and audit logging."
+      - range: [9, 10]
+        descriptor: "Every bullet is concrete, scoped to the candidate's own contribution, and quantified; impeccably parseable and consistent."
+        example: "Migrated a 60k-line JS frontend to TypeScript incrementally with zero downtime, cutting runtime type errors in prod ~70%; resume is clean, dated, single-column."
+    evidence_required: "Quote the vaguest bullet and flag any ATS-parseability risks in the layout."
+red_flags:
+  - id: single_tier_masquerading
+    trigger: "Titled or pitched as full-stack but every bullet is one tier (all UI or all API); the other tier appears only in the skills list."
+    note: "The most common full-stack rejection — a frontend or backend dev relabeled, not someone who owns both."
+  - id: tool_laundry_list
+    trigger: "A long, undifferentiated stack of frameworks/languages with no bullet demonstrating depth in any of them."
+    note: "Breadth without a single point of depth reads as shallow across the board."
+  - id: no_quantified_impact
+    trigger: "Zero quantified outcomes anywhere; every bullet is an activity or responsibility."
+    note: "Cannot distinguish someone who shipped impact from someone who was merely staffed on a project."
+  - id: no_deploy_or_ownership
+    trigger: "No evidence anything reached production under their ownership — no deploy, CI/CD, monitoring, or post-launch iteration."
+    note: "Suggests hand-off-at-the-boundary work, not end-to-end delivery."
+  - id: ats_unparseable
+    trigger: "Multi-column layout, embedded tables/graphics, or missing employment dates that break ATS parsing."
+    note: "Content may be strong but will never reach a human at most screening pipelines."
+scope_signals_for_fullstack:
+  - "One named feature carried UI -> API -> datastore -> deploy, plus the user or traffic scale it serves."
+verdict_thresholds:
+  - range: [0, 4]
+    disposition: "Reject — single-tier or tool-list generalist; no evidence of end-to-end ownership."
+  - range: [5, 6]
+    disposition: "Borderline — real signal in one tier; needs a screen to confirm the other tier and true ownership."
+  - range: [7, 8]
+    disposition: "Shortlist — credible in both tiers with quantified, end-to-end delivery; advance to interview."
+  - range: [9, 10]
+    disposition: "Strong — deep, decision-driving full-stack owner; competitive for high-bar product teams."

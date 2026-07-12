@@ -1,0 +1,144 @@
+role: "Data Analyst"
+role_id: data-analyst
+mined:
+  postings_analyzed: 40
+  sources: [greenhouse, lever, ashby]
+  note: "Fetched from public ATS boards; a market snapshot, not a fixed truth. The 'Data Analyst' label pulled in many adjacent risk/compliance/fraud-ops and finance-ops Analyst roles (heavily Stripe and Coinbase), so frequencies reflect a mixed fintech-analyst batch rather than a pure data-analyst cohort."
+seniority:
+  typical_years: "3-5"      # batch skews mid-level; spread runs from 1 (JD26) to 10+ (JD32). Quote-backed: JD1 "3-5+ years", JD11 "3–5 years", JD25 "4–6 years".
+  scope_signals:
+    - "own end-to-end case investigations, from alert triage through SAR filing"
+    - "you'll be the go-to expert for your business area"
+    - "Build and present weekly metrics, dashboards, and trend analyses ... to senior stakeholders"
+    - "Own the full deal lifecycle from initial diligence through negotiation, closing"
+requirements:
+  - name: "Written & verbal communication"
+    kind: competency
+    frequency: 36
+    pct: 90
+    tier: table-stakes
+    variants: ["clear communication", "written and presentation materials", "data storytelling", "executive-ready summaries"]
+    example: "\"Effective communication skills with the ability to produce clear, precise and concise written and presentation materials.\""
+  - name: "Data analysis / analytical skills"
+    kind: competency
+    frequency: 36
+    pct: 90
+    tier: table-stakes
+    variants: ["data analysis", "analytical skills", "analyze trends", "conduct reviews using data analysis"]
+    example: "\"Identify and assess financial crime risks, conduct reviews using data analysis, and monitor for suspicious activity and trends.\""
+  - name: "Cross-functional collaboration / stakeholder management"
+    kind: competency
+    frequency: 34
+    pct: 85
+    tier: table-stakes
+    variants: ["partner cross-functionally", "stakeholder management", "work closely with cross-functional teams", "align on business goals"]
+    example: "\"Work closely with cross-functional teams, including Finance and Strategy, Accounting, Product, Tax, User Billing, Seller System, and Sales Ops teams.\""
+  - name: "Process improvement / automation"
+    kind: competency
+    frequency: 29
+    pct: 73
+    tier: table-stakes
+    variants: ["process improvement", "automate manual processes", "operational efficiency", "scalable processes", "standardization and automation"]
+    example: "\"Identify and automate inefficient operational processes to reduce manual workloads.\""
+  - name: "Fintech / payments / financial-services domain"
+    kind: domain
+    frequency: 22
+    pct: 55
+    tier: common
+    variants: ["payments", "fintech", "financial services", "crypto", "commercial credit"]
+    example: "\"Successful candidates for the role will have a minimum of four years experience in credit operations within the payments, fintech, or financial service spaces.\""
+  - name: "SQL"
+    kind: skill
+    frequency: 21
+    pct: 53
+    tier: common
+    variants: ["SQL", "advanced SQL", "writing SQL queries", "query relational databases", "data querying"]
+    example: "\"Strong problem-solving ability, proficiency with SQL (minimum of 3 years of advanced SQL), and strong understanding of data relationships.\""
+  - name: "Risk / compliance / fraud investigation"
+    kind: domain
+    frequency: 19
+    pct: 48
+    tier: common
+    variants: ["fraud typologies", "AML/KYC", "risk assessment", "transaction monitoring", "investigations", "SARs"]
+    example: "\"They should have a deep understanding of fraud patterns and typologies, advanced SQL proficiency, strong analytical abilities.\""
+  - name: "Generative AI tool use"
+    kind: skill
+    frequency: 18
+    pct: 45
+    tier: common
+    variants: ["generative AI", "AI tools", "Claude Code", "AI-assisted workflows", "AI-native"]
+    example: "\"Utilizes generative AI responsibly, maintaining human oversight to deliver business-ready outputs and drive measurable improvements in workflow efficiency, cost, and quality.\""
+  - name: "Dashboards & data visualization"
+    kind: skill
+    frequency: 18
+    pct: 45
+    tier: common
+    variants: ["dashboards", "data visualization", "Tableau", "Looker", "build visualizations", "self-serve dashboards"]
+    example: "\"Build and present weekly metrics, dashboards, and trend analyses that highlight risks, performance themes, and improvement opportunities to senior stakeholders.\""
+  - name: "Bachelor's degree (quantitative/related)"
+    kind: credential
+    frequency: 10
+    pct: 25
+    tier: differentiator
+    variants: ["Bachelor's in STEM", "Statistics/Economics/Math", "Computer Science", "Finance/Accounting", "or equivalent practical experience"]
+    example: "\"Bachelor's degree in a STEM major (e.g., Computer Science, Mathematics, Statistics, Engineering) and 4+ years of experience in data analysis.\""
+  - name: "Python"
+    kind: skill
+    frequency: 9
+    pct: 23
+    tier: differentiator
+    variants: ["Python", "SQL and Python", "Python or a willingness to learn", "Python, R, or similar"]
+    example: "\"Deep expertise in SQL; proficiency in Python.\""
+  - name: "Root cause analysis"
+    kind: competency
+    frequency: 8
+    pct: 20
+    tier: differentiator
+    variants: ["root cause analysis", "RCA", "investigate and identify root cause"]
+    example: "\"Conduct root cause analysis on thematic quality issues and translate findings into actionable recommendations.\""
+  - name: "Attention to detail"
+    kind: competency
+    frequency: 8
+    pct: 20
+    tier: differentiator
+    variants: ["attention to detail", "keen attention to detail", "accuracy", "high attention to detail"]
+    example: "\"Strong organizational skills with a keen attention to detail — you maintain accuracy and consistency across high-volume, recurring processes.\""
+  - name: "Financial modeling / forecasting / FP&A"
+    kind: skill
+    frequency: 7
+    pct: 18
+    tier: differentiator
+    variants: ["financial modeling", "integrated models from scratch", "forecasting", "credit modeling", "cash flow forecasting"]
+    example: "\"Strong analytical skills and experience building integrated financial models from scratch (in Excel or other planning tools).\""
+  - name: "Excel / Google Sheets"
+    kind: skill
+    frequency: 7
+    pct: 18
+    tier: differentiator
+    variants: ["Excel", "Google Sheets", "GSuite", "Google Workspace", "MS Office"]
+    example: "\"Proven experience producing compliance metrics, dashboards, and performance reporting ... (proficiency in Google Sheets/Excel and Google Slides/PowerPoint).\""
+  - name: "Data pipelines"
+    kind: skill
+    frequency: 4
+    pct: 10
+    tier: differentiator
+    variants: ["data pipelines", "scalable pipelines", "distributed data framework", "Spark"]
+    example: "\"Design, implement and maintain data pipelines and dashboards to generate insights from Stripe internal and external public data sources.\""
+table_stakes:
+  - "Written & verbal communication"
+  - "Data analysis / analytical skills"
+  - "Cross-functional collaboration / stakeholder management"
+  - "Process improvement / automation"
+differentiators:
+  - "Python"
+  - "Root cause analysis"
+  - "Financial modeling / forecasting / FP&A"
+  - "Data pipelines"
+missing_from_resume_hints:
+  - "Does the resume show SQL used on real, large datasets (not just listed as a skill)? 53% of postings name it and the true data-analyst roles treat it as mandatory."
+  - "Is there a dashboard or visualization a stakeholder actually used, not just 'built reports'?"
+  - "Does a bullet show cross-functional impact — naming the partner teams (Product, Finance, Ops) and the decision it drove?"
+  - "Is there evidence of process improvement / automation with a before→after, given 73% of postings ask for it?"
+  - "Does the resume echo the domain of the target posting (payments/fintech vs. risk/compliance/fraud) — this batch is heavily fintech and splits sharply between analytics roles and risk-ops roles?"
+  - "Does any bullet show data storytelling — turning analysis into a recommendation a leader acted on — rather than just 'analyzed data'?"
+  - "Is Python or a data-pipeline tool present? Rare enough (<25%) to be a genuine differentiator for analytics-track roles."

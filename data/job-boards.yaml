@@ -1,0 +1,46 @@
+# job-boards.yaml — the seed list of company ATS boards to search.
+#
+# WHY A SEED LIST: the public ATS APIs (Greenhouse / Lever / Ashby) are
+# PER-COMPANY job boards, not a cross-company search engine. "Search the
+# internet for jobs" therefore means: iterate a curated list of company boards
+# and keyword/location-filter the openings. This file IS that list — it is the
+# one part of discovery a human curates. Add the companies you'd actually work
+# at; the tool does the rest.
+#
+# These three ATS providers expose JSON by design (no scraping, no captchas, no
+# ToS violation, no account bans). That is exactly why we chose them — see the
+# "Local-first + audited egress" decision. scripts/search-jobs.mjs will ONLY
+# ever talk to the three hosts below; anything else is refused at the guard.
+#
+# SHAPE:
+#   - provider: greenhouse | lever | ashby
+#     token:    the board identifier in that provider's URL
+#     company:  display name (falls back to token)
+#
+# HOW TO FIND A COMPANY'S TOKEN:
+#   greenhouse → boards.greenhouse.io/<TOKEN>            (e.g. "stripe")
+#   lever      → jobs.lever.co/<TOKEN>                   (e.g. "spotify")
+#   ashby      → jobs.ashbyhq.com/<TOKEN>                (e.g. "ramp")
+#
+# This starter list skews toward product companies that hire the SDE-switcher
+# persona (backend/full-stack, India + remote friendly). Curate freely.
+
+boards:
+  # --- Greenhouse ---
+  - { provider: greenhouse, token: stripe,      company: "Stripe" }
+  - { provider: greenhouse, token: airbnb,       company: "Airbnb" }
+  - { provider: greenhouse, token: databricks,   company: "Databricks" }
+  - { provider: greenhouse, token: dropbox,      company: "Dropbox" }
+  - { provider: greenhouse, token: coinbase,     company: "Coinbase" }
+  - { provider: greenhouse, token: cloudflare,   company: "Cloudflare" }
+  - { provider: greenhouse, token: gitlab,       company: "GitLab" }
+  - { provider: greenhouse, token: robinhood,    company: "Robinhood" }
+
+  # --- Lever ---
+  - { provider: lever,      token: spotify,      company: "Spotify" }
+  - { provider: lever,      token: netflix,      company: "Netflix" }
+
+  # --- Ashby ---
+  - { provider: ashby,      token: ramp,         company: "Ramp" }
+  - { provider: ashby,      token: notion,       company: "Notion" }
+  - { provider: ashby,      token: linear,       company: "Linear" }

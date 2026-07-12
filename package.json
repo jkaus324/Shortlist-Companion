@@ -1,0 +1,42 @@
+{
+  "name": "shortlist-companion",
+  "version": "1.0.0",
+  "description": "Fix why you're not getting shortlisted. An open-source copilot that mines your real impact through a guided deep-dive, scores your resume the way an Amazon screener reads it, and tailors every application to the job. Runs on your own Claude — your resume never leaves your machine.",
+  "type": "module",
+  "main": "server/server.js",
+  "directories": {
+    "example": "examples"
+  },
+  "scripts": {
+    "dev": "concurrently -n server,web -c yellow,cyan \"npm:server\" \"npm:web\"",
+    "server": "node server/server.js",
+    "web": "npm --prefix web run dev",
+    "build": "npm --prefix web install && npm --prefix web run build",
+    "postinstall": "npm --prefix web install",
+    "doctor": "node scripts/doctor.mjs",
+    "egress": "node scripts/check-egress.mjs",
+    "test": "node scripts/check-egress.mjs && node scripts/smoke-test.mjs"
+  },
+  "keywords": [
+    "resume",
+    "job-search",
+    "ats",
+    "claude",
+    "career",
+    "local-first",
+    "sde",
+    "interview-prep"
+  ],
+  "author": "Jatin Kaushal",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "js-yaml": "^5.2.1",
+    "multer": "^2.2.0",
+    "node-html-parser": "^9.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

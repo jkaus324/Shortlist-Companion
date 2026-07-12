@@ -1,0 +1,126 @@
+meta:
+  id: market-analyst
+  persona: "Skeptical hiring screener for Business/Market Analyst roles (1-5 yrs); reads for decisions moved, not decks made"
+  scale: 10
+  version: 1-draft
+weights:
+  business_impact: 0.30
+  market_research_rigor: 0.25
+  insight_to_recommendation: 0.20
+  stakeholder_communication: 0.15
+  domain_tooling: 0.10
+dimensions:
+  - id: business_impact
+    label: "Business impact"
+    measures: "Did the analysis change a revenue, cost, pricing, or go/no-go decision — or just produce reports?"
+    bands:
+      - range: [0, 3]
+        descriptor: "Deliverable-only. Lists reports/dashboards built with no decision or dollar tied to them."
+        example: "Created weekly market reports and maintained the competitor tracker dashboard."
+      - range: [4, 6]
+        descriptor: "Claims influence but vaguely — outcome is team-owned, directional, or unquantified."
+        example: "Provided analysis that helped the team decide on a new pricing approach."
+      - range: [7, 8]
+        descriptor: "A specific decision was influenced with a credible, self-attributed number."
+        example: "Sized an underserved SMB segment; recommendation drove a $2.4M pilot that closed at 18% margin."
+      - range: [9, 10]
+        descriptor: "Owned analysis that shifted a material P&L or strategic bet, with before/after magnitude."
+        example: "Killed a planned $12M market entry via sizing that showed SOM 60% below the business case; reallocated to a segment now at $30M ARR."
+    evidence_required: "Name the decision moved and the dollar/percentage the candidate personally attributes to their analysis."
+  - id: market_research_rigor
+    label: "Market research rigor"
+    measures: "Is sizing and analysis built on sourced data and sound method (TAM/SAM/SOM, sampling) or hand-waved?"
+    bands:
+      - range: [0, 3]
+        descriptor: "Round numbers with no source or method. 'The market is huge.'"
+        example: "Researched the market, which is worth billions and growing fast."
+      - range: [4, 6]
+        descriptor: "Cites a figure but single-source or top-down only; method not shown."
+        example: "Estimated TAM at $5B based on a Gartner report."
+      - range: [7, 8]
+        descriptor: "Triangulates sources and shows top-down and bottom-up; states assumptions."
+        example: "Built SAM via bottom-up (12K target accounts x $40K ACV) cross-checked against IBISWorld top-down, within 15%."
+      - range: [9, 10]
+        descriptor: "Rigorous, defensible sizing with named sources, sensitivity ranges, and stated confidence."
+        example: "Modeled SOM at $180-220M across 3 adoption scenarios; primary survey (n=420, +/-5%) plus census and internal win rates, sensitivity on churn and price."
+    evidence_required: "Quote where the candidate names a data source and shows how the number was derived."
+  - id: insight_to_recommendation
+    label: "Insight to recommendation"
+    measures: "Does the resume land the 'so what' with an actionable recommendation, not just findings?"
+    bands:
+      - range: [0, 3]
+        descriptor: "Findings dumped with no interpretation or ask. Describes what was observed."
+        example: "Found that Segment B churns more than Segment A."
+      - range: [4, 6]
+        descriptor: "States an implication but stops short of a concrete, owned recommendation."
+        example: "Identified that Segment B churn was a concern worth monitoring."
+      - range: [7, 8]
+        descriptor: "Clear recommendation flowing from evidence, with the tradeoff acknowledged."
+        example: "Recommended reallocating spend from Segment B to A after showing B's LTV was 40% lower despite equal CAC."
+      - range: [9, 10]
+        descriptor: "Sharp recommendation, quantified expected outcome, adopted and validated."
+        example: "Recommended exiting Segment B; leadership adopted it, redeployed $1.5M, and blended retention rose 9pts in two quarters."
+    evidence_required: "Point to the bullet where a recommendation (not a finding) is stated and note whether it was adopted."
+  - id: stakeholder_communication
+    label: "Stakeholder communication"
+    measures: "Is the work framed for executives — crisp, persuasive, audience-aware — or buried in analyst detail?"
+    bands:
+      - range: [0, 3]
+        descriptor: "No audience signal. Reads as task logging, jargon, or tool output."
+        example: "Made pivot tables and sent numbers to stakeholders every week."
+      - range: [4, 6]
+        descriptor: "Mentions presenting/communicating but no audience level or outcome of the communication."
+        example: "Presented findings to stakeholders in regular meetings."
+      - range: [7, 8]
+        descriptor: "Names a senior audience and a decision the communication enabled."
+        example: "Presented segment sizing to the VP of Sales, aligning the team on a revised territory plan."
+      - range: [9, 10]
+        descriptor: "Drove an exec/C-level decision through the communication itself; persuasion is the achievement."
+        example: "Delivered a board readout that secured $5M in incremental funding for the new market by reframing risk against three competitor scenarios."
+    evidence_required: "Identify the seniority of the named audience and what they decided or approved after the communication."
+  - id: domain_tooling
+    label: "Domain tooling & ATS hygiene"
+    measures: "Are Excel/SQL/BI/modeling shown applied in context, and is the resume cleanly ATS-parseable?"
+    bands:
+      - range: [0, 3]
+        descriptor: "Tools only as a keyword dump, or resume is a graphic/two-column layout that breaks parsing."
+        example: "Skills: Excel, SQL, Tableau, PowerPoint, Python, data analysis."
+      - range: [4, 6]
+        descriptor: "Tools named against a task but not tied to an outcome; standard clean layout."
+        example: "Used SQL to pull sales data and Tableau to build dashboards."
+      - range: [7, 8]
+        descriptor: "Tools shown solving a real analytical problem with a result; clean single-column, parseable."
+        example: "Wrote SQL joins across 8 tables to build a cohort model in Tableau that cut reporting lag from 3 days to same-day."
+      - range: [9, 10]
+        descriptor: "Advanced, judiciously-chosen tooling driving an outcome; flawless ATS formatting."
+        example: "Built a Monte Carlo demand model in Excel/Python (10K sims) feeding a Power BI exec view; forecast error dropped from 22% to 8%."
+    evidence_required: "Note whether each tool is tied to a task and result, and flag any layout that would break ATS parsing."
+red_flags:
+  - id: report_factory
+    trigger: "Every bullet is 'created/maintained/updated' a report or dashboard with no decision or dollar attached."
+    note: "The classic analyst rejection — activity as identity, no business consequence."
+  - id: unsourced_sizing
+    trigger: "Market-size or growth numbers appear with no source and no derivation."
+    note: "Signals the candidate repeats figures rather than building them; fatal for a market analyst."
+  - id: findings_no_ask
+    trigger: "Analysis bullets end at 'found/identified/observed' and never state a recommendation."
+    note: "Cannot bridge insight to action — reads as a data puller, not an analyst."
+  - id: we_did_everything
+    trigger: "Impact is entirely team-attributed ('we', 'the team') with no personal ownership."
+    note: "Impossible to assess the individual contribution; screen further only if scope is huge."
+  - id: keyword_soup
+    trigger: "Long standalone tools/skills list with zero tools demonstrated in a bullet."
+    note: "ATS-baiting; correlates with shallow hands-on ability."
+scope_signals_for_analysts:
+  - "Market/segment served + its size (users, dollars, or accounts)."
+  - "Decision level the work reached (analyst, manager, VP, board)."
+  - "Data scale and sources touched (rows, surveys, syndicated feeds)."
+verdict_thresholds:
+  - range: [0, 4]
+    disposition: "Reject — report-builder profile, no evidence of moving decisions."
+  - range: [5, 6]
+    disposition: "Borderline — some rigor or impact, but the 'so what' or sourcing is thin."
+  - range: [7, 8]
+    disposition: "Shortlist — credible analyst who ties evidence to recommendations and outcomes."
+  - range: [9, 10]
+    disposition: "Strong — competitive at top-tier teams; sizes rigorously and shifts real bets."

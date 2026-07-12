@@ -1,0 +1,169 @@
+role: "Market Analyst"
+role_id: market-analyst
+mined:
+  postings_analyzed: 20
+  sources: [greenhouse, lever, ashby]
+  note: "Fetched from public ATS boards; a market snapshot, not a fixed truth. The 'Market Analyst' label pulled almost entirely *Strategy* roles — Finance & Strategy, Network/CX/Fraud/Credit-Risk/GTM Strategy — heavily Cloudflare (10 of 20), Robinhood, and Stripe, with only one true hands-on data-analyst posting (JD20). So frequencies describe a strategy-analyst cohort: strategic thinking and cross-functional influence dominate, while hands-on data tooling (SQL/Tableau/Python) is rare. Two of the 20 are internships (JD13, JD18) and JD6/JD7 are duplicate Stripe credit-risk postings."
+seniority:
+  typical_years: "5+"        # batch skews mid-senior; wide spread from interns (JD13, JD18) to 10+ (JD4, JD8). Quote-backed: JD6 "5+ years", JD1 "4–5+ years", JD20 "6+ years". Many titles are Principal/Director/Lead/Manager.
+  scope_signals:             # recurring ownership/scope language
+    - "a direct business partner to our Chief Customer Officer (CCO)"
+    - "the strategic right hand to the Chief Marketing Officer and a senior operator for the entire marketing organization"
+    - "Own the E2E Fraud Prevention Lifecycle"
+    - "owning PAYGO operations and growth motions end to end"
+requirements:                # ranked by frequency, highest first
+  - name: "Strategic thinking / planning"
+    kind: competency
+    frequency: 20
+    pct: 100
+    tier: table-stakes
+    variants: ["strategy", "strategic direction", "strategic planning", "shape vision", "3-5 year strategic plan", "business planning"]
+    example: "\"Evaluating new business opportunities and help support our 3–5-year strategic plan.\""
+  - name: "Cross-functional collaboration / stakeholder management"
+    kind: competency
+    frequency: 20
+    pct: 100
+    tier: table-stakes
+    variants: ["cross-functional", "stakeholder management", "partner with leaders", "align stakeholders", "collaborate across teams"]
+    example: "\"Collaboration & Stakeholder Management: Collaborate with cross-functional stakeholders to align on strategic goals.\""
+  - name: "Analytical & quantitative skills"
+    kind: competency
+    frequency: 19
+    pct: 95
+    tier: table-stakes
+    variants: ["analytical skills", "quantitative", "data-driven", "analyze trends", "data analysis and research", "interpret data"]
+    example: "\"Strong analytical skills and a rigorous, data-driven approach to problem-solving.\""
+  - name: "AI-native / generative AI fluency"
+    kind: skill
+    frequency: 15
+    pct: 75
+    tier: table-stakes
+    variants: ["AI-native", "embrace AI", "AI tools", "AI agents", "AI-enabled ways of working", "AI-driven workflows"]
+    example: "\"we embrace AI as a core productivity multiplier, with all team members expected to incorporate AI into their daily workflows.\""
+  - name: "Process improvement / operational efficiency / automation"
+    kind: competency
+    frequency: 13
+    pct: 65
+    tier: table-stakes
+    variants: ["process improvement", "operational efficiency", "automate", "standardization and automation", "streamline processes", "operational excellence"]
+    example: "\"Drive continuous process improvement, standardization, simplification, and reporting enhancements.\""
+  - name: "Project / program management"
+    kind: competency
+    frequency: 11
+    pct: 55
+    tier: common
+    variants: ["program manage", "manage multiple projects", "manage dependencies", "on time and within budget", "structured execution"]
+    example: "\"Lead cross-functional project teams to deliver initiatives on time and within budget; manage dependencies.\""
+  - name: "Executive communication / presentation"
+    kind: competency
+    frequency: 10
+    pct: 50
+    tier: common
+    variants: ["written and verbal communication", "executive research reports", "present to senior leadership", "executive decks", "data storytelling"]
+    example: "\"Output/Presentation: Produce executive research reports based on analysis of industry benchmarks.\""
+  - name: "Comfort with ambiguity / fast-moving environment"
+    kind: competency
+    frequency: 10
+    pct: 50
+    tier: common
+    variants: ["bring structure to ambiguity", "unstructured environment", "fast-moving", "loosely defined problem", "bias for action"]
+    example: "\"The ability to bring structure to ambiguous areas of opportunity and thrive in an unstructured, fast-moving environment.\""
+  - name: "Financial modeling / forecasting / FP&A"
+    kind: skill
+    frequency: 9
+    pct: 45
+    tier: common
+    variants: ["financial modeling", "build integrated models from scratch", "forecasting", "fund models", "revenue forecasts", "budgeting"]
+    example: "\"A keen eye for detail and experience building integrated models from scratch (in Excel or other planning applications).\""
+  - name: "Bachelor's degree (quantitative / business / related)"
+    kind: credential
+    frequency: 8
+    pct: 40
+    tier: common
+    variants: ["Bachelor's in Economics/Math/CS", "Statistics", "Finance", "Business Administration", "quantitative or analytical field"]
+    example: "\"Bachelor's degree in finance, economics, statistics, or a related field.\""
+  - name: "Fintech / financial services / payments domain"
+    kind: domain
+    frequency: 7
+    pct: 35
+    tier: common
+    variants: ["fintech", "financial services", "payments", "investing / investment banking", "lending", "credit"]
+    example: "\"10+ years of relevant experience, preferably in Financial Services, Payments or FinTech.\""
+  - name: "Risk / fraud / compliance domain"
+    kind: domain
+    frequency: 6
+    pct: 30
+    tier: common
+    variants: ["fraud risk", "credit risk", "fraud strategy", "risk management", "fraud and safety operations"]
+    example: "\"10+ years of demonstrated ability building and leading fraud risk management strategies in the credit card and banking space.\""
+  - name: "Leadership / people management"
+    kind: seniority
+    frequency: 5
+    pct: 25
+    tier: differentiator
+    variants: ["manage a team", "coach and mentor", "lead a global team", "lead the function", "mentor others"]
+    example: "\"Lead a Specialized Team: Coach and mentor a world-class team of fraud strategists.\""
+  - name: "Excel / Google Sheets"
+    kind: skill
+    frequency: 4
+    pct: 20
+    tier: differentiator
+    variants: ["Excel", "google sheets", "G-Sheets", "other planning applications"]
+    example: "\"Strong technical expertise, including SQL, excel, google sheets.\""
+  - name: "SQL"
+    kind: skill
+    frequency: 3
+    pct: 15
+    tier: differentiator
+    variants: ["SQL", "Big Query", "data querying"]
+    example: "\"Proficiency in Big Query, SQL, Designer, SFDC, and Tableau and at least two data analysis tools (e.g., Excel, Python, R).\""
+  - name: "Self-starter / works independently"
+    kind: competency
+    frequency: 3
+    pct: 15
+    tier: differentiator
+    variants: ["self-starter", "work independently", "without significant supervision", "autonomy"]
+    example: "\"A proven ability to be a self-starter capable of driving business results without significant supervision.\""
+  - name: "Dashboards / data visualization (Tableau/Power BI)"
+    kind: skill
+    frequency: 2
+    pct: 10
+    tier: differentiator
+    variants: ["dashboards", "data visualization", "Tableau", "Power BI", "reporting dashboards"]
+    example: "\"Develop and maintain dashboards, reports, and visualizations using tools such as Excel, G-Sheets, Power BI, Tableau, Python, SQL, Designer and more.\""
+  - name: "Root cause analysis"
+    kind: competency
+    frequency: 2
+    pct: 10
+    tier: differentiator
+    variants: ["root cause analysis", "RCA", "understand root causes at their core"]
+    example: "\"Lead end-to-end process improvement efforts through business case development, establishing measurement systems, root cause analysis.\""
+  - name: "Python"
+    kind: skill
+    frequency: 1
+    pct: 5
+    tier: differentiator
+    variants: ["Python", "Python or R", "data analysis tools (Excel, Python, R)"]
+    example: "\"...at least two data analysis tools (e.g., Excel, Python, R).\""
+table_stakes:                # >= ~60% — absence is a red flag
+  - "Strategic thinking / planning"
+  - "Cross-functional collaboration / stakeholder management"
+  - "Analytical & quantitative skills"
+  - "AI-native / generative AI fluency"
+  - "Process improvement / operational efficiency / automation"
+differentiators:             # < ~30% — lift a candidate above the bar
+  - "Leadership / people management"
+  - "Excel / Google Sheets"
+  - "SQL"
+  - "Self-starter / works independently"
+  - "Dashboards / data visualization (Tableau/Power BI)"
+  - "Root cause analysis"
+  - "Python"
+missing_from_resume_hints:   # the checks the "what this role wants" view runs
+  - "Does the resume show strategic thinking — framing an ambiguous business problem and driving a recommendation leadership acted on — not just executing assigned tasks? Every posting (100%) wants this."
+  - "Is cross-functional impact concrete — naming the partner teams (Product, Finance, Sales, Engineering, Data) and the decision it drove? Also universal (100%) in this batch."
+  - "Does a bullet show quantitative analysis on real business data (trends, drivers, a model, competitive benchmarks) rather than just the phrase 'analyzed data'? Wanted by 95%."
+  - "Is there any signal of AI-native working — using AI tools to accelerate analysis or workflows? Table stakes here (75%), driven hard by Cloudflare/Robinhood/Stripe culture language."
+  - "Does a bullet show a process improved or automated with a before→after? 65% of postings ask for it."
+  - "For the minority of hands-on roles, is SQL/Excel/Tableau shown used on real datasets, not just listed as a skill? Rare in this batch (SQL 15%) — it separates the one true data-analyst posting from the strategy roles."
+  - "Does the resume echo *strategy-and-planning* language (owning end-to-end, partnering with a CxO, structuring ambiguous problems) rather than only tool proficiency? This 'Market Analyst' batch is overwhelmingly Strategy roles, not data-tooling roles."

@@ -1,0 +1,173 @@
+role: "Product Manager"
+role_id: product-manager
+mined:
+  postings_analyzed: 20
+  sources: [greenhouse, lever, ashby]
+  note: "Fetched from public ATS boards; a market snapshot, not a fixed truth. This batch skews senior (Senior/Staff/Principal, 5-10+ yrs) and is dominated by fintech (Robinhood, Stripe, Coinbase), dev-tools (GitLab), infra (Cloudflare), and AI-heavy product surfaces — so frequencies reflect a senior, technical-product cohort, NOT an APM/PM (1-5 yr) entry batch. A switcher targeting these will read as under-leveled on years and domain; treat the requirement language as aspirational calibration, not a floor to clear."
+seniority:
+  typical_years: "5-8+"       # senior/staff skew; explicit numbers span 5 to 10+. Quote-backed: JD2 "5+ years", JD7 "At least 5 years... 7+ years preferred", JD1 "7+ years", JD10 "10+ years of consumer product management experience".
+  scope_signals:              # recurring ownership/scope language
+    - "Own the Cortex product roadmap end-to-end"
+    - "you will set the strategic vision and deliver products that scale how money flows across Robinhood's global ecosystem"
+    - "run Stripe Issuing in EMEA like a standalone business"
+    - "You will own the priorities and scope for a high performing engineering team"
+    - "lead the vision, strategy, and execution for our Government Products portfolio"
+requirements:                 # ranked by frequency, highest first
+  - name: "Product strategy, vision & roadmap ownership"
+    kind: competency
+    frequency: 20
+    pct: 100
+    tier: table-stakes
+    variants: ["own the roadmap", "product vision and strategy", "define and drive product strategy", "set the strategic vision", "multi-quarter roadmap"]
+    example: "\"Define the long-term product strategy and roadmap for Robinhood's core money movement rails and vendor integrations.\""
+  - name: "Cross-functional collaboration (eng, design, data, legal)"
+    kind: competency
+    frequency: 20
+    pct: 100
+    tier: table-stakes
+    variants: ["partner with engineering", "cross-functional team", "collaborate with design, legal, risk, compliance", "partner cross-functionally"]
+    example: "\"Lead cross-functional execution across engineering, design, data science, compliance, and operations — turning ambiguity into shipped product.\""
+  - name: "Technical depth / partnering on architecture"
+    kind: competency
+    frequency: 12
+    pct: 60
+    tier: table-stakes
+    variants: ["technical depth", "high technical empathy", "reason about AI/LLM systems", "API design reviews", "system design alongside engineering"]
+    example: "\"Strong technical depth with the ability to reason about AI/LLM systems, retrieval quality, search relevance, permissions, platform constraints, and distributed product architectures.\""
+  - name: "5+ years product management experience"
+    kind: seniority
+    frequency: 12
+    pct: 60
+    tier: table-stakes
+    variants: ["5+ years", "7+ years", "8+ years", "10+ years", "direct product management experience"]
+    example: "\"At least 5 years of direct product management experience building high-quality consumer products; 7+ years preferred.\""
+  - name: "Data- & metrics-driven decision making"
+    kind: competency
+    frequency: 10
+    pct: 50
+    tier: common
+    variants: ["analyze and use quantitative and qualitative data", "iterate through data", "product analytics", "success metrics", "funnel metrics"]
+    example: "\"Ability to analyze and use quantitative and qualitative data to inform decisions.\""
+  - name: "User research / customer insight (voice of the user)"
+    kind: competency
+    frequency: 10
+    pct: 50
+    tier: common
+    variants: ["voice of the user", "deep user research", "direct feedback from customers", "customer insights", "deeply understand user needs"]
+    example: "\"Act as the voice of the user in product and API designs, gathering direct feedback from customers.\""
+  - name: "Execution & shipping at speed with a high quality bar"
+    kind: competency
+    frequency: 10
+    pct: 50
+    tier: common
+    variants: ["drive execution from concept through launch", "ship fast with quality", "sense of urgency and speed", "high throughput", "ship at high velocity"]
+    example: "\"Operate with speed and quality, shipping features, learning, and iterating with high throughput.\""
+  - name: "AI/ML product experience (LLMs, agents, RAG)"
+    kind: domain
+    frequency: 9
+    pct: 45
+    tier: common
+    variants: ["AI/ML-powered products", "LLM architectures", "agentic systems", "retrieval-augmented generation", "conversational AI", "ML powered"]
+    example: "\"Deep fluency in LLM architectures, agentic systems, and retrieval-augmented generation.\""
+  - name: "Written & verbal communication"
+    kind: competency
+    frequency: 8
+    pct: 40
+    tier: common
+    variants: ["strong written and verbal communication", "communicate clearly and crisply", "excellent communication skills", "precise articulations"]
+    example: "\"Has strong written and verbal communication skills with a talent for precise articulations of customer problems.\""
+  - name: "Comfort with ambiguity"
+    kind: competency
+    frequency: 8
+    pct: 40
+    tier: common
+    variants: ["operating in ambiguity", "navigate ambiguity", "ambiguous, high-impact", "structure new problem spaces", "ambiguous or emerging product categories"]
+    example: "\"Comfort operating in ambiguity; able to structure new problem spaces into actionable roadmaps with minimal process.\""
+  - name: "Fintech / financial-services domain"
+    kind: domain
+    frequency: 8
+    pct: 40
+    tier: common
+    variants: ["financial products", "payment systems (ACH, wires, card networks)", "card issuing", "money movement", "fintech"]
+    example: "\"Has domain knowledge in financial products, particularly card issuing, financial systems, and card networks.\""
+  - name: "Regulatory / compliance navigation"
+    kind: competency
+    frequency: 8
+    pct: 40
+    tier: common
+    variants: ["navigate complex regulatory environments", "partner with Legal & Compliance", "meet regulatory requirements", "compliant and scalable products"]
+    example: "\"Work with compliance and legal teams to ensure all payment systems meet regulatory requirements.\""
+  - name: "0-to-1 / zero-to-one product building"
+    kind: competency
+    frequency: 7
+    pct: 35
+    tier: common
+    variants: ["zero-to-one product launches", "0-1 products", "0->1 product ideas", "concept to validated MVP", "incubate new applications"]
+    example: "\"Consistent track record of leading ambitious and ambiguous 0-to-1 projects.\""
+  - name: "Stakeholder management / influencing leadership"
+    kind: competency
+    frequency: 6
+    pct: 30
+    tier: common
+    variants: ["stakeholder management", "influencing internal and external stakeholders", "influence company level strategy", "drive alignment across multiple teams", "influencing senior leadership"]
+    example: "\"Strong stakeholder management including navigating difficult situations, negotiating timelines, and influencing internal and external stakeholders across organizations and borders.\""
+  - name: "API / platform product experience"
+    kind: skill
+    frequency: 6
+    pct: 30
+    tier: common
+    variants: ["building platform and/or API products", "API design reviews", "programmatic APIs", "self-serve offering", "platform primitives"]
+    example: "\"The position involves leading API design reviews, determining best practices for company-wide implementation, such as pagination, versioning, and deprecation.\""
+  - name: "Go-to-market / partnerships collaboration"
+    kind: competency
+    frequency: 6
+    pct: 30
+    tier: common
+    variants: ["partner with go-to-market teams", "Sales, Partnerships, and GTM", "business development", "product marketing", "go to market partners"]
+    example: "\"You will partner directly with Sales, Partnerships, and Go-to-Market (GTM) teams to convert active enterprise demand into durable product investments.\""
+  - name: "Consumer product management experience"
+    kind: domain
+    frequency: 6
+    pct: 30
+    tier: common
+    variants: ["consumer-facing product management", "high-quality consumer products", "consumer internet company", "trusted consumer financial products"]
+    example: "\"10+ years of consumer product management experience.\""
+  - name: "Experimentation / A/B testing / pilots"
+    kind: competency
+    frequency: 5
+    pct: 25
+    tier: differentiator
+    variants: ["experimentation", "A/B testing", "run pilots with success criteria", "experimentation frameworks", "measurable OKRs"]
+    example: "\"Demonstrated history of using research, experimentation and analytics to guide decision making.\""
+  - name: "Enterprise / large-customer focus"
+    kind: domain
+    frequency: 5
+    pct: 25
+    tier: differentiator
+    variants: ["largest customers", "enterprise controls", "high-volume operators", "largest Enterprises in the world", "Enterprise Readiness"]
+    example: "\"Work directly with some of the largest Enterprises in the world to build best-in-class solutions that solve real problems.\""
+  - name: "Bachelor's / Master's degree"
+    kind: credential
+    frequency: 3
+    pct: 15
+    tier: differentiator
+    variants: ["Bachelor's degree", "Master's", "or equivalent experience"]
+    example: "\"Bachelor's degree, Master's, or equivalent experience.\""
+table_stakes:                 # requirements every candidate needs (>= ~60%)
+  - "Product strategy, vision & roadmap ownership"
+  - "Cross-functional collaboration (eng, design, data, legal)"
+  - "Technical depth / partnering on architecture"
+  - "5+ years product management experience"
+differentiators:              # requirements that lift a candidate above the bar (< ~30%)
+  - "Experimentation / A/B testing / pilots"
+  - "Enterprise / large-customer focus"
+  - "Bachelor's / Master's degree"
+missing_from_resume_hints:    # the checks the "what this role wants" view runs
+  - "Does the resume show the candidate OWNED a product/roadmap and drove strategy — not just executed a handed-down spec?"
+  - "Is there a metric that moved (activation, retention, conversion, revenue) tied to a decision the candidate made, not features shipped?"
+  - "Does it show technical depth — partnering with eng on architecture, API/platform design, or reasoning about AI/LLM systems?"
+  - "Is there AI/ML product exposure (LLMs, agents, RAG, evaluation frameworks) the surging AI-heavy postings ask for?"
+  - "Does a bullet show a decision driven by user research or data — with the resulting outcome stated?"
+  - "Is there evidence of shipping at speed while holding a quality bar, and of navigating ambiguity or a 0-to-1 launch?"
+  - "Does it show influence without authority — a decision the candidate changed across eng/design/legal or up to leadership?"
+  - "SENIORITY GAP CHECK: this batch wants 5-10+ yrs; for a 1-5 yr switcher, does the resume compensate with owned scope and metrics rather than tenure?"

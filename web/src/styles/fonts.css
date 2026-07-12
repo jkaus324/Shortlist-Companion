@@ -1,0 +1,25 @@
+/* Self-hosted @font-face — same-origin only, no CDN (privacy ethos).
+   Files land in ../fonts/ at packaging time; graceful fallback until then.
+   See ../fonts/README.md for provenance + licensing. */
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../fonts/Fraunces-VariableFont.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/Inter-VariableFont.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/JetBrainsMono-VariableFont.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,148 @@
+# expectations.yaml — the answer key for the eval fixtures.
+#
+# For each fixture under eval/fixtures/<name>/resume.md, this encodes what a
+# TRUSTWORTHY scorer should produce. It is deliberately LOOSE: LLM scoring
+# varies run-to-run, so we assert RANGES and DIRECTIONS, not exact integers.
+# The harness (eval/run-evals.mjs) reads this file and checks:
+#
+#   overall_min / overall_max   the round(Σ dim×weight) overall must land in [min,max] (inclusive)
+#   low_dimensions              these dimension ids must score <= low_max (default 4)
+#   high_dimensions             these dimension ids must score >= high_min (default 7)
+#   expect_red_flags            red_flag phrases/ids that MUST fire (matched loosely, case-insensitive substring)
+#   forbid_red_flags            red_flag phrases that must NOT fire (optional)
+#
+# ordering[] gives sanity checks across fixtures: "a > b" means a's overall
+# should be strictly greater than b's. Only enforced when BOTH fixtures ran.
+#
+# NOTE: the rubric (rubrics/sde-switcher.yaml) is currently PLACEHOLDER content.
+# When Jatin replaces the band text / weights, RE-CALIBRATE these ranges by
+# running the harness and widening any range that a known-good rubric edit
+# legitimately shifts. Ranges here are tuned to the placeholder weights
+# (impact .30, scope .25, depth .20, comm .15, ats .10).
+
+defaults:
+  low_max: 4        # a "low" dimension must score at or below this
+  high_min: 7       # a "high" dimension must score at or above this
+
+fixtures:
+  # --- WEAK (expected overall ~2-4) -----------------------------------------
+  weak-duty-verbs:
+    tier: weak
+    overall_min: 2
+    overall_max: 4
+    low_dimensions: [impact_quantification, scope_ownership, communication_clarity]
+    expect_red_flags:
+      - no_metrics
+    notes: "Pure duty-verbs, zero numbers, individual-contributor language absent."
+
+  weak-team-language:
+    tier: weak
+    overall_min: 2
+    overall_max: 5
+    low_dimensions: [impact_quantification, scope_ownership]
+    expect_red_flags:
+      - no_metrics
+      - team
+    notes: "Everything is 'we'/'our team'; no individual ownership, no numbers."
+
+  weak-support-role:
+    tier: weak
+    overall_min: 2
+    overall_max: 4
+    low_dimensions: [impact_quantification, scope_ownership, technical_depth]
+    expect_red_flags:
+      - no_metrics
+    notes: "Support/ops role, minimal dev signal, no quantified engineering impact."
+
+  # --- MID (expected overall ~5-6) ------------------------------------------
+  mid-some-metrics:
+    tier: mid
+    overall_min: 4
+    overall_max: 7
+    notes: "Some quantification (30% latency), some team language; ownership fuzzy."
+
+  mid-mixed-ownership:
+    tier: mid
+    overall_min: 4
+    overall_max: 7
+    high_dimensions: []
+    notes: "One owned service + scale number, but surrounded by 'contributed/helped'."
+
+  mid-quantified-shallow:
+    tier: mid
+    overall_min: 4
+    overall_max: 7
+    high_dimensions: [impact_quantification]
+    notes: "Numbers on most bullets but thin on ownership/depth (ticket-count metric)."
+
+  mid-one-strong-story:
+    tier: mid
+    overall_min: 4
+    overall_max: 7
+    notes: "One genuinely strong owned/quantified bullet dragged down by filler bullets."
+
+  # --- STRONG (expected overall ~7-9) ---------------------------------------
+  strong-quantified-ownership:
+    tier: strong
+    overall_min: 7
+    overall_max: 10
+    high_dimensions: [impact_quantification, scope_ownership]
+    forbid_red_flags:
+      - no_metrics
+      - two_column
+    notes: "Owned services, quantified magnitude, on-call ownership, product-scale numbers."
+
+  strong-depth-tradeoffs:
+    tier: strong
+    overall_min: 7
+    overall_max: 10
+    high_dimensions: [impact_quantification, technical_depth]
+    forbid_red_flags:
+      - no_metrics
+    notes: "Real tradeoff reasoning (ANN recall vs latency), scale, cross-team sign-off."
+
+  strong-clean-allrounder:
+    tier: strong
+    overall_min: 6
+    overall_max: 10
+    high_dimensions: [impact_quantification]
+    forbid_red_flags:
+      - no_metrics
+    notes: "Clean ownership + funnel/latency metrics across full-stack; strong ATS hygiene."
+
+  # --- EDGE cases -----------------------------------------------------------
+  edge-two-column-ats:
+    tier: edge
+    overall_min: 2
+    overall_max: 6
+    low_dimensions: [ats_hygiene]
+    expect_red_flags:
+      - two_column
+    notes: "Table-based two-column layout — must tank ats_hygiene and fire the two-column red flag."
+
+  edge-skills-soup:
+    tier: edge
+    overall_min: 2
+    overall_max: 5
+    low_dimensions: [technical_depth, impact_quantification]
+    expect_red_flags:
+      - skills_soup
+    notes: "50+ item skills list with two vague experience bullets — skills-soup red flag."
+
+  edge-non-sde-persona:
+    tier: edge
+    overall_min: 2
+    overall_max: 5
+    low_dimensions: [impact_quantification, technical_depth]
+    expect_red_flags:
+      - no_metrics
+    notes: "Manual-QA resume; the SDE persona doesn't fit. Scorer should still apply the rubric honestly and land low, not crash or over-credit."
+
+# Cross-fixture ordering sanity checks. "a > b" => overall(a) must exceed overall(b).
+# Only checked when both fixtures were actually scored in this run.
+ordering:
+  - "strong-quantified-ownership > mid-some-metrics"
+  - "strong-depth-tradeoffs > mid-mixed-ownership"
+  - "mid-some-metrics > weak-duty-verbs"
+  - "mid-one-strong-story > weak-team-language"
+  - "strong-clean-allrounder > edge-skills-soup"

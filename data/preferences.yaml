@@ -1,0 +1,14 @@
+# preferences.yaml — your defaults for the dashboard.
+#
+# search:        default keywords/locations pre-filled on the Jobs search form.
+# default_rubric: which rubrics/<id>.yaml the Score tab selects by default.
+#
+# Managed from the dashboard Settings tab.
+
+search:
+  keywords:
+    - backend
+    - software engineer
+  locations:
+    - remote
+default_rubric: sde-switcher

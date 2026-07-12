@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+web/node_modules/
+
+# Build output
+web/dist/
+web/*.tsbuildinfo
+dist/
+
+# The user's private data — the workspace holds real resumes.
+# Everything under workspace/ is git-ignored EXCEPT the contract README
+# and the anonymized example, so a clone ships empty and private-by-default.
+workspace/*
+!workspace/README.md
+!workspace/.gitkeep
+
+# Example workspace IS tracked (anonymized, for docs/tests)
+!examples/
+
+# OS / editor
+.DS_Store
+*.log
+.env
+.env.*
+
+# Generated export artifacts in the example
+examples/workspace/exports/

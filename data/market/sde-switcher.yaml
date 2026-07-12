@@ -1,0 +1,154 @@
+role: "SDE Switcher"
+role_id: sde-switcher
+mined:
+  postings_analyzed: 20
+  sources: [greenhouse, lever, ashby]
+  note: "Fetched from public ATS boards (Stripe, Airbnb, Spotify, Cloudflare, Ramp, Robinhood); a market snapshot, not a fixed truth. Batch skews senior/staff — read frequencies as 'what this role family screens for,' not 'what an SDE-1/2 must already have.'"
+seniority:
+  typical_years: "5+ (senior-skewed; explicit bands ranged 2–9 years across the batch)"
+  scope_signals:
+    - "Own code end-to-end from design through production"
+    - "Design systems that will support millions of users"
+    - "Lead the design and delivery of infrastructure platforms and systems"
+    - "Provide technical leadership during on-call rotations, major incident response, root cause analysis"
+requirements:
+  - name: "Cross-functional collaboration & communication"
+    kind: competency
+    frequency: 18
+    pct: 90
+    tier: table-stakes
+    variants: ["partner with product/design/data teams", "cross-functional stakeholders", "communication skills, written and verbal", "partnership skills"]
+    example: "\"Partner closely with Finance, Product, and Engineering teams to translate accounting requirements into reliable, scalable technical solutions.\""
+  - name: "Distributed / large-scale systems design"
+    kind: skill
+    frequency: 16
+    pct: 80
+    tier: table-stakes
+    variants: ["large-scale distributed systems", "scalable, highly available systems", "systems that support millions of users", "distributed data systems"]
+    example: "\"Experience designing and architecting large-scale distributed systems.\""
+  - name: "Production ownership / operational excellence"
+    kind: competency
+    frequency: 15
+    pct: 75
+    tier: table-stakes
+    variants: ["operational mindset", "own code in production", "reliability and scalability", "production support"]
+    example: "\"Operational mindset and experience owning production systems.\""
+  - name: "Mentorship / technical leadership"
+    kind: seniority
+    frequency: 9
+    pct: 45
+    tier: common
+    variants: ["mentor and develop engineers", "technical leader or team lead", "force multiplier", "influence technical direction"]
+    example: "\"Mentor and guide engineers, influence technical direction, and review designs to improve overall infrastructure quality and maintainability.\""
+  - name: "Cloud platforms (AWS / GCP / Azure)"
+    kind: skill
+    frequency: 8
+    pct: 40
+    tier: common
+    variants: ["AWS", "GCP / Google Cloud Platform", "Azure", "serverless platforms"]
+    example: "\"Solid experience with cloud platforms (AWS, Azure, GCP) and their associated automation services.\""
+  - name: "Backend / systems language proficiency"
+    kind: skill
+    frequency: 8
+    pct: 40
+    tier: common
+    variants: ["Go", "Java", "Python", "Scala", "C/C++", "Rust", "proficient in at least one backend language"]
+    example: "\"You are proficient in at least one backend language such as Python, Go, or Java.\""
+  - name: "Backend service development"
+    kind: skill
+    frequency: 7
+    pct: 35
+    tier: common
+    variants: ["build reliable backend services", "backend systems", "backend development"]
+    example: "\"You know how to design and build reliable backend services and scalable data pipelines that support business-critical workflows.\""
+  - name: "Monitoring / observability"
+    kind: skill
+    frequency: 6
+    pct: 30
+    tier: common
+    variants: ["observability", "monitoring and alerting", "dashboards and alerts", "auditing systems"]
+    example: "\"Define and build frameworks to improve monitoring, alerting, and observability across hundreds of services and systems.\""
+  - name: "Kubernetes / containers"
+    kind: skill
+    frequency: 5
+    pct: 25
+    tier: differentiator
+    variants: ["Kubernetes", "container lifecycle management", "Amazon EKS", "containerization"]
+    example: "\"Strong proficiency with Kubernetes control plane and data plane components, including container lifecycle management.\""
+  - name: "On-call / incident response"
+    kind: competency
+    frequency: 5
+    pct: 25
+    tier: differentiator
+    variants: ["on-call rotation", "incident response", "incident mitigation", "MTTD/MTTR"]
+    example: "\"Provide technical leadership during on-call rotations, major incident response, root cause analysis, and remediation efforts.\""
+  - name: "Data pipelines / stream processing"
+    kind: skill
+    frequency: 5
+    pct: 25
+    tier: differentiator
+    variants: ["Apache Spark", "Flink", "Scio / Apache Beam", "Kafka", "batch and real-time pipelines", "CDC / streaming"]
+    example: "\"Experienced with Scala or Java and at least one distributed data processing framework such as Scio, Apache Beam, Spark, or Flink.\""
+  - name: "CS fundamentals (DS&A, system design)"
+    kind: competency
+    frequency: 4
+    pct: 20
+    tier: differentiator
+    variants: ["data structures and algorithms", "software design", "system design", "common design patterns"]
+    example: "\"Strong computer science fundamentals, including data structures, algorithms, and software design.\""
+  - name: "CI/CD & developer tooling"
+    kind: skill
+    frequency: 4
+    pct: 20
+    tier: differentiator
+    variants: ["CI/CD pipelines", "build systems", "developer tooling", "continuous delivery"]
+    example: "\"Develop and maintain continuous integration and continuous delivery (CI/CD) pipelines, using automation to streamline the software development lifecycle.\""
+  - name: "AI-assisted development / GenAI tooling"
+    kind: skill
+    frequency: 4
+    pct: 20
+    tier: differentiator
+    variants: ["AI-assisted development tools (Copilot, Claude)", "agentic workflows", "GenAI and Chatbots", "intelligent automation with AI"]
+    example: "\"Lead adoption of AI-assisted development tools (e.g., Copilot, Claude) across engineering teams.\""
+  - name: "Automated testing / code reviews"
+    kind: competency
+    frequency: 3
+    pct: 15
+    tier: differentiator
+    variants: ["automated testing", "code reviews", "give and receive technical feedback", "testing strategies"]
+    example: "\"Give and receive technical feedback through code reviews or design discussions.\""
+  - name: "Security / privacy / compliance"
+    kind: domain
+    frequency: 3
+    pct: 15
+    tier: differentiator
+    variants: ["security and compliance standards", "privacy-preserving data operations", "CCPA and GDPR", "least-privilege access controls"]
+    example: "\"Implement data retention and deletion workflows aligned with regulatory standards such as CCPA and GDPR.\""
+  - name: "FinTech / regulated domain"
+    kind: domain
+    frequency: 3
+    pct: 15
+    tier: differentiator
+    variants: ["financial / accounting data", "regulated data domains", "payments", "credit card and banking"]
+    example: "\"Experience working within financial, accounting, or other regulated data domains is a plus.\""
+table_stakes:
+  - "Cross-functional collaboration & communication"
+  - "Distributed / large-scale systems design"
+  - "Production ownership / operational excellence"
+differentiators:
+  - "Kubernetes / containers"
+  - "On-call / incident response"
+  - "Data pipelines / stream processing"
+  - "CS fundamentals (DS&A, system design)"
+  - "CI/CD & developer tooling"
+  - "AI-assisted development / GenAI tooling"
+  - "Automated testing / code reviews"
+  - "Security / privacy / compliance"
+  - "FinTech / regulated domain"
+missing_from_resume_hints:
+  - "Does the resume show a system the candidate designed or owned end-to-end (not just tickets closed inside someone else's design)? This batch screens hard for ownership scope."
+  - "Is production reliability visible — on-call, incident response, monitoring, or 'I kept X running at scale' — rather than only feature delivery?"
+  - "Is at least one backend/systems language shown in real work (Go, Java, Python, Scala, C++, Rust), not just listed in a skills bar?"
+  - "Does the resume evidence scale (users, requests/sec, data volume) with a concrete number, or does it need a [[ASK: metric]] placeholder?"
+  - "Is cross-functional collaboration demonstrated (worked with product/design/other teams), which service-company resumes often bury under client/ticket language?"
+  - "Are differentiators like Kubernetes, CI/CD, data pipelines, or AI-assisted development present — the things that lift a service-company switcher above the bar at a product company?"

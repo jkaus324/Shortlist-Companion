@@ -1,0 +1,157 @@
+role: "Data Scientist"
+role_id: data-scientist
+mined:
+  postings_analyzed: 20
+  sources: [greenhouse, lever, ashby]
+  note: "Fetched from public ATS boards; a market snapshot, not a fixed truth. The 'Data Scientist' label pulled a batch that is really two overlapping families: applied/ML-Engineer roles (Stripe, Airbnb, Cloudflare, Coinbase, Robinhood) and analytics/causal Data-Scientist roles (Stripe DS, Airbnb causal-DS, Robinhood credit-risk). It is heavily fintech/marketplace and skews senior/staff, so 'production ML' dominates over classic reporting/dashboards, and frequencies reflect this mixed, senior cohort rather than a pure entry-level DS pool."
+seniority:
+  typical_years: "3-8"        # entry band starts ~3 yrs but the batch skews senior/staff. Quote-backed: JD1 "at least 3 years", JD11 "3+ years", JD20 "BS or BA with 3 years"; upper end JD4 "7+ years", JD9 "9+ years", JD10 & JD17 "10+ years".
+  scope_signals:              # recurring ownership/scope language (skews senior)
+    - "own the full lifecycle of model development from data prep, model building to model deployment"
+    - "involved end-to-end — from shaping requirements and designing systems to implementation, deployment, and long-term ownership"
+    - "Define and execute on the long-term ML technical vision and strategy"
+    - "Drive and deliver large-scale, multi-quarter ML initiatives that span multiple teams"
+    - "Communicate with senior stakeholders in credit, product and engineering to deliver key results"
+requirements:                 # ranked by frequency, highest first
+  - name: "Machine learning / statistical model development"
+    kind: skill
+    frequency: 20
+    pct: 100
+    tier: table-stakes
+    variants: ["build ML models", "predictive models", "machine learning and statistical models", "ranking/recommendation models", "credit risk models", "causal estimation frameworks"]
+    example: "\"Develop and implement scalable machine learning models focusing on advanced ranking and recommendation systems.\""
+  - name: "Cross-functional collaboration / stakeholder partnership"
+    kind: competency
+    frequency: 20
+    pct: 100
+    tier: table-stakes
+    variants: ["partner with product managers", "cross-functional partners", "align with business leaders and stakeholders", "work with engineering and product teams"]
+    example: "\"Partner and align with business leaders, stakeholders, product managers and internal teams to understand the business and product challenges and goals.\""
+  - name: "Productionizing & deploying models"
+    kind: skill
+    frequency: 16
+    pct: 80
+    tier: table-stakes
+    variants: ["deploy models to production", "productionize ML models", "ship to production", "deploy, maintain and monitor models in production", "production-ready services"]
+    example: "\"Hands-on develop, productionize, and operate Machine Learning models and pipelines at scale, including both batch and real-time use cases.\""
+  - name: "LLMs / Generative AI"
+    kind: skill
+    frequency: 11
+    pct: 55
+    tier: common
+    variants: ["LLMs", "fine-tuning", "RAG", "prompt engineering", "foundational models", "GenAI application backends", "vector databases"]
+    example: "\"We are using the latest LLMs as well as fine-tuning our own models.\""
+  - name: "Python"
+    kind: skill
+    frequency: 10
+    pct: 50
+    tier: common
+    variants: ["Python", "SQL and Python", "a computing language such as Python or R", "Python / Scala / Java / C++ or equivalent"]
+    example: "\"You have strong proficiency in SQL and Python for data analysis and modeling.\""
+  - name: "Communication (technical & non-technical)"
+    kind: competency
+    frequency: 10
+    pct: 50
+    tier: common
+    variants: ["communicate results clearly", "storytelling", "explain model behaviors to non-technical stakeholders", "presentation skills"]
+    example: "\"Ability to communicate results clearly and a focus on driving impact.\""
+  - name: "Experimentation / A/B testing"
+    kind: competency
+    frequency: 9
+    pct: 45
+    tier: common
+    variants: ["A/B testing", "experimentation", "designing experiments", "quasi-experiments", "offline & online evaluation"]
+    example: "\"Design and conduct A/B tests to assess the performance of different machine learning models.\""
+  - name: "End-to-end ownership (idea → production)"
+    kind: competency
+    frequency: 9
+    pct: 45
+    tier: common
+    variants: ["own the full lifecycle", "end-to-end", "from ideas to models to shipping in production", "long-term ownership"]
+    example: "\"You will be involved end-to-end — from shaping requirements and designing systems to implementation, deployment, and long-term ownership.\""
+  - name: "Data / feature pipelines"
+    kind: skill
+    frequency: 9
+    pct: 45
+    tier: common
+    variants: ["feature pipelines", "streaming feature pipelines", "data pipelines", "create rich datasets", "operate the pipelines behind our products"]
+    example: "\"Develop pipelines and automated processes to train and evaluate models in offline and online environments.\""
+  - name: "Generative AI tool use (AI-native working)"
+    kind: skill
+    frequency: 9
+    pct: 45
+    tier: common
+    variants: ["proficiency with AI tools to accelerate coding", "AI-native curiosity", "use generative AI responsibly", "leverage AI to ship faster"]
+    example: "\"Proficiency with AI tools to accelerate model development, analysis, and coding.\""
+  - name: "Advanced / quantitative degree"
+    kind: credential
+    frequency: 9
+    pct: 45
+    tier: common
+    variants: ["Bachelor's/Master's/PhD in a quantitative field", "MS or PhD in relevant fields", "PhD or 3+ YOE", "or equivalent experience"]
+    example: "\"PhD, MSc or MA with 2 years, or BS or BA with 3 years of data science or quantitative modeling experience.\""
+  - name: "Statistics / statistical techniques"
+    kind: skill
+    frequency: 7
+    pct: 35
+    tier: common
+    variants: ["statistics", "statistical modeling", "statistical techniques to validate findings", "econometric regressions"]
+    example: "\"Use statistical techniques to validate the findings and ensure their relevance and accuracy.\""
+  - name: "Agentic AI / multi-agent orchestration"
+    kind: skill
+    frequency: 7
+    pct: 35
+    tier: common
+    variants: ["multi-agent systems", "LangGraph", "ReAct", "agentic AI", "tool-use / planning / memory", "Agents, Chatbots"]
+    example: "\"Architect multi-agent systems using advanced orchestration frameworks (LangGraph, Google ADK) to automate complex customer support procedures end-to-end.\""
+  - name: "Model evaluation & monitoring"
+    kind: competency
+    frequency: 6
+    pct: 30
+    tier: common
+    variants: ["offline & online evaluation", "benchmarking frameworks", "LLM-as-a-judge", "monitor model quality in production", "regression testing"]
+    example: "\"Build benchmarking and evaluation frameworks to measure latency, throughput, cost efficiency, and model behavior across LLMs, speech, vision, and other model families.\""
+  - name: "Mentorship / technical leadership"
+    kind: competency
+    frequency: 6
+    pct: 30
+    tier: common
+    variants: ["mentor engineers", "provide mentorship to data science talent", "raise the technical bar", "coach engineers", "technical leader"]
+    example: "\"Provide mentorship to our data science talent to help them grow technically and professionally.\""
+  - name: "Causal inference"
+    kind: skill
+    frequency: 5
+    pct: 25
+    tier: differentiator
+    variants: ["causal inference", "modern causal inference techniques", "quasi-experimental methods", "estimating causal effects"]
+    example: "\"Experience with modern causal inference techniques.\""
+  - name: "SQL"
+    kind: skill
+    frequency: 4
+    pct: 20
+    tier: differentiator
+    variants: ["SQL", "proficiency in SQL", "SQL and a computing language"]
+    example: "\"Proficiency in SQL and a computing language such as Python or R.\""
+  - name: "Distributed / MLOps infra (Kubernetes, Spark, Airflow)"
+    kind: skill
+    frequency: 4
+    pct: 20
+    tier: differentiator
+    variants: ["Kubernetes", "Spark", "Airflow", "Kafka", "data warehouse (Hive)", "MLOps", "distributed tools such as Spark, Hadoop"]
+    example: "\"Experience with 3 or more of these technologies: Tensorflow, PyTorch, Kubernetes, Spark, Airflow (or equivalent), Kafka (or equivalent), data warehouse (eg. Hive).\""
+table_stakes:                 # >= ~60% — absence is a red flag
+  - "Machine learning / statistical model development"
+  - "Cross-functional collaboration / stakeholder partnership"
+  - "Productionizing & deploying models"
+differentiators:              # < ~30% — lift a candidate above the bar
+  - "Causal inference"
+  - "SQL"
+  - "Distributed / MLOps infra (Kubernetes, Spark, Airflow)"
+missing_from_resume_hints:    # the checks the "what this role wants" view runs
+  - "Does the resume show a model actually deployed to and running in production (80% of postings require it) — not just trained in a notebook or a coursework project?"
+  - "Is Python shown doing real modeling/data work, and is it named alongside the ML libraries (PyTorch/TensorFlow/scikit-learn) the postings assume?"
+  - "Is there an experiment or A/B test the candidate designed and read out, with a measured before→after result the business acted on?"
+  - "Does any bullet show LLM/GenAI or agentic work (55%/35% of this batch)? For a service-company switcher this is the single strongest differentiator into these product teams."
+  - "Does a bullet show cross-functional impact — naming the partner teams (Product, Eng, Ops) and the decision the model or analysis drove — since 100% of postings ask for it?"
+  - "Seniority mismatch check: this batch skews senior/staff (many roles want 7-10+ yrs). An SDE-1/2 switcher should target the ~3-yr entry-band postings (e.g. JD1, JD11, JD18, JD20) and not be discouraged by the staff-level ones."
+  - "For the analytics/causal DS-track roles (Stripe, Airbnb causal): is SQL used on real large datasets and is there any causal-inference/experimentation exposure? These are mandatory there even though they read as only ~20-25% across the whole mixed batch."

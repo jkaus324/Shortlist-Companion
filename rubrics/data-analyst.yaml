@@ -1,0 +1,124 @@
+meta:
+  id: data-analyst
+  persona: "Experienced analytics hiring screener sifting Data Analyst applicants (1-5 yrs), breaking-in or leveling-up"
+  scale: 10
+  version: "1-draft"
+weights:
+  impact_quantification: 0.30
+  sql_data_fluency: 0.25
+  analytical_rigor: 0.20
+  communication_storytelling: 0.15
+  tooling_hygiene: 0.10
+dimensions:
+  - id: impact_quantification
+    label: "Impact & quantification"
+    measures: "Does the analysis drive a decision, a dollar figure, or a metric move — not just produce an artifact?"
+    bands:
+      - range: [0, 3]
+        descriptor: "Artifact-only. Names deliverables ('built dashboards', 'ran reports') with no outcome or number."
+        example: "Built dashboards in Tableau to track sales performance."
+      - range: [4, 6]
+        descriptor: "Outcome gestured at but unquantified, or the number is vanity (rows processed, dashboards shipped) not business value."
+        example: "Created reports that helped the marketing team make better decisions."
+      - range: [7, 8]
+        descriptor: "Most bullets tie analysis to a quantified decision or metric move the analyst can credibly claim."
+        example: "Churn cohort analysis flagged a pricing tier that drove 22% of cancels; informed repricing that cut monthly churn from 4.1% to 3.3%."
+      - range: [9, 10]
+        descriptor: "Every bullet links analysis to a dollar/decision outcome with baseline, delta, and business context."
+        example: "Built LTV segmentation that redirected $1.2M/yr ad spend to 3 high-retention segments, lifting blended ROAS from 2.4x to 3.1x over two quarters."
+    evidence_required: "Quote the bullet with the strongest decision-to-outcome link and the weakest artifact-only bullet."
+  - id: sql_data_fluency
+    label: "SQL & data fluency"
+    measures: "Is there evidence of real query/warehouse/ETL depth, versus listing tool names in a skills bar?"
+    bands:
+      - range: [0, 3]
+        descriptor: "SQL appears only as a skills-list keyword; no query work shown in any bullet."
+        example: "Skills: SQL, Excel, Python, Tableau, PowerBI."
+      - range: [4, 6]
+        descriptor: "Basic query work implied (pulled data, wrote queries) but no joins, aggregation logic, scale, or warehouse named."
+        example: "Wrote SQL queries to pull customer data for the weekly report."
+      - range: [7, 8]
+        descriptor: "Concrete query depth: multi-table joins, window functions, CTEs, or an owned ETL/pipeline against a named warehouse."
+        example: "Wrote window-function queries over a 40M-row Redshift orders table to compute rolling 7-day retention feeding the exec dashboard."
+      - range: [9, 10]
+        descriptor: "Owns modeled/optimized data: built or refactored pipelines, cut query cost/runtime, or designed schemas/dbt models at scale."
+        example: "Rebuilt the nightly attribution job in dbt on Snowflake, cutting runtime 3h to 25m and standardizing 6 conflicting revenue definitions into one certified model."
+    evidence_required: "State whether SQL/warehouse depth is demonstrated in a bullet or only listed as a keyword, and quote the strongest data-work bullet."
+  - id: analytical_rigor
+    label: "Analytical rigor & methodology"
+    measures: "Is the methodology sound — appropriate sampling, stats validity, controls — or does it leap to spurious conclusions?"
+    bands:
+      - range: [0, 3]
+        descriptor: "No method shown, or reasoning that implies correlation = causation with no controls or caveats."
+        example: "Found that customers who use the app spend more, so recommended pushing the app to everyone."
+      - range: [4, 6]
+        descriptor: "Reasonable descriptive analysis but no evidence of validity checks, segmentation, or awareness of bias/confounders."
+        example: "Analyzed survey results and reported the top drivers of satisfaction."
+      - range: [7, 8]
+        descriptor: "Method is deliberate: cohorts/segments, significance testing, A/B design, or controlling for obvious confounders."
+        example: "Designed an A/B test (n=18k, 95% CI) isolating checkout-copy change; confirmed +1.8pp conversion was significant before rollout."
+      - range: [9, 10]
+        descriptor: "Rigor plus judgment: sizes samples, states assumptions/limitations, chooses the right technique, and guards against spurious reads."
+        example: "Used difference-in-differences to separate a promo effect from seasonality, caveated the untreated-region assumption, and killed a $300k campaign the naive lift had overstated 2x."
+    evidence_required: "Name the analytical technique used and whether any validity/limitation caveat appears anywhere on the resume."
+  - id: communication_storytelling
+    label: "Communication & storytelling"
+    measures: "Does the analyst turn analysis into a stakeholder-ready narrative and audience-appropriate dashboards, not raw output?"
+    bands:
+      - range: [0, 3]
+        descriptor: "No audience or narrative signal; work reads as data dumps handed off with no framing."
+        example: "Sent weekly data extracts to stakeholders."
+      - range: [4, 6]
+        descriptor: "Presents to stakeholders but framing is generic; no sign the message was tailored or drove action."
+        example: "Presented monthly KPI dashboards to management."
+      - range: [7, 8]
+        descriptor: "Clear narrative aimed at a named audience that led to a decision or behavior change."
+        example: "Translated a funnel analysis into a one-page exec narrative that got leadership to reprioritize the Q3 roadmap toward onboarding."
+      - range: [9, 10]
+        descriptor: "Owns the story end-to-end for non-technical execs: reframes ambiguous questions, drives cross-functional decisions, builds self-serve dashboards adopted by others."
+        example: "Built a self-serve retention dashboard adopted by 4 product teams, replacing 30+ ad-hoc requests/mo and becoming the standard source in QBRs."
+    evidence_required: "Identify the audience named and quote the bullet that best shows analysis-to-decision communication."
+  - id: tooling_hygiene
+    label: "Tooling & resume hygiene"
+    measures: "Are relevant tools shown in-context (not just listed), and is the resume cleanly ATS-parseable?"
+    bands:
+      - range: [0, 3]
+        descriptor: "Tool salad with no context, and/or ATS-hostile format (tables, columns, graphics, non-standard headers) that will mis-parse."
+        example: "Two-column PDF with a skills word-cloud graphic and no dates on roles."
+      - range: [4, 6]
+        descriptor: "Standard tools listed and format mostly parseable, but tools rarely tied to the work that used them."
+        example: "Skills section lists Python and Tableau; bullets never mention either."
+      - range: [7, 8]
+        descriptor: "Core tools (SQL, Python/R, Tableau/PowerBI, Excel) shown in-context in bullets; clean single-column, dated, ATS-safe layout."
+        example: "Automated a manual Excel report in Python (pandas), publishing a Tableau extract that saved the ops team ~6 hrs/week."
+      - range: [9, 10]
+        descriptor: "Tools chosen fit for purpose and clearly justified by the task; impeccably parseable, consistent, quantified throughout."
+        example: "Chose Python over Excel for a 5M-row reconciliation (pandas + scheduled job), documented in a runbook the team still uses; resume is clean, dated, single-column."
+    evidence_required: "State whether each named tool is backed by an in-context bullet, and flag any ATS-parseability risks in the layout."
+red_flags:
+  - id: no_quantified_impact
+    trigger: "Zero quantified business outcomes anywhere; every bullet is an activity or artifact."
+    note: "The most common breaking-in rejection — cannot distinguish a report-runner from an analyst."
+  - id: sql_keyword_only
+    trigger: "SQL/Python/BI tools appear only in a skills list with no query or analysis work shown in any bullet."
+    note: "Strong signal of tool-name-dropping over demonstrated data fluency."
+  - id: spurious_causation
+    trigger: "A headline result claims causation from correlation with no controls, test, or caveat."
+    note: "Methodology red flag — worse than no analysis because it signals confident wrong conclusions."
+  - id: ats_unparseable
+    trigger: "Multi-column layout, embedded tables/graphics, or missing dates that break ATS parsing."
+    note: "Content may be strong but will never reach a human at most screening pipelines."
+  - id: metric_inflation
+    trigger: "Implausible or unattributable numbers (e.g. 'increased revenue 400%') with no baseline or scope."
+    note: "Erodes trust in every other number on the resume."
+scope_signals_for_analysts:
+  - "Data scale worked with (rows/tables/warehouse) and the decision or dollar figure the analysis moved."
+verdict_thresholds:
+  - range: [0, 4]
+    disposition: "Reject — reads as a report-runner; no demonstrated analysis-to-decision impact."
+  - range: [5, 6]
+    disposition: "Borderline — some real signal; needs a screen to confirm SQL depth and quantified impact."
+  - range: [7, 8]
+    disposition: "Shortlist — credible analyst with quantified impact and sound method; advance to interview."
+  - range: [9, 10]
+    disposition: "Strong — drives decisions with rigor and story; competitive for senior/high-bar analytics teams."

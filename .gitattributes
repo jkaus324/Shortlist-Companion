@@ -1,0 +1,18 @@
+# Normalize line endings: store text as LF in the repo.
+* text=auto eol=lf
+
+# Executable Node scripts and shell must stay LF on all platforms.
+*.mjs text eol=lf
+*.js  text eol=lf
+*.sh  text eol=lf
+
+# Binary assets — never touch.
+*.woff2 binary
+*.woff  binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.svg   text eol=lf
+*.pdf   binary
+*.ico   binary

@@ -1,0 +1,126 @@
+meta:
+  id: product-manager
+  persona: "Screener for APM/PM (1-5 yrs) — reads for metrics moved, not features shipped"
+  scale: 10
+  version: 1-draft
+weights:
+  outcome_ownership: 0.30
+  user_customer_insight: 0.20
+  execution_delivery: 0.20
+  influence_leadership: 0.15
+  communication_clarity: 0.15
+dimensions:
+  - id: outcome_ownership
+    label: "Outcome ownership"
+    measures: "Do bullets show a business/user metric that MOVED (activation, retention, conversion, revenue), owned by the candidate?"
+    bands:
+      - range: [0, 3]
+        descriptor: "Feature-shipping log. 'Launched X, built Y.' No metric tied to the work, or output framed as activity."
+        example: "Launched the new onboarding flow and shipped 3 features to the mobile app."
+      - range: [4, 6]
+        descriptor: "Outcomes claimed but unquantified, vaguely attributed to 'the team,' or vanity metrics (page views, features count)."
+        example: "Improved onboarding, which increased engagement and made users happier."
+      - range: [7, 8]
+        descriptor: "Most bullets tie the candidate's decision to a real, quantified movement in a meaningful metric with a baseline."
+        example: "Redesigned onboarding checklist, lifting D7 activation from 34% to 46% for 80K monthly signups."
+      - range: [9, 10]
+        descriptor: "Every bullet shows a metric moved, sized against a baseline, and connected to a business goal the candidate reasoned toward — with tradeoffs named."
+        example: "Cut signup drop-off 22pts by trimming the flow to 2 steps; grew activated users 31% ($1.2M ARR) while holding fraud flat."
+    evidence_required: "Quote the strongest outcome bullet and the weakest activity-only bullet you found."
+  - id: user_customer_insight
+    label: "User & customer insight"
+    measures: "Does the candidate decide from discovery, customer evidence, and data — rather than from opinion or being handed a spec?"
+    bands:
+      - range: [0, 4]
+        descriptor: "No user or data signal. Requirements appear given; candidate executed someone else's spec with no discovery mentioned."
+        example: "Wrote PRDs and user stories based on requirements from stakeholders."
+      - range: [5, 7]
+        descriptor: "Some research or data named (interviews, surveys, analytics) but not clearly tied to a decision that changed the product."
+        example: "Ran user interviews and looked at funnel analytics for the checkout project."
+      - range: [8, 9]
+        descriptor: "Discovery or data directly drove a specific product decision, and the resulting outcome is stated."
+        example: "Interviews revealed users abandoned at address entry; added autofill, cutting checkout time 40% and lifting completion 12%."
+      - range: [10, 10]
+        descriptor: "Repeated, mixed-method evidence (qual + quant) drives decisions, including a bet the data disproved or an idea killed."
+        example: "A/B test killed my own quick-reorder bet (-3% conversion); pivoted to saved carts from support-ticket analysis, +9% repeat purchase."
+    evidence_required: "Name the customer-evidence source cited and the decision it drove, or state that none is present."
+  - id: execution_delivery
+    label: "Execution & delivery"
+    measures: "Did the candidate actually ship, drive a roadmap, and manage scope/tradeoffs across eng, design, and other functions?"
+    bands:
+      - range: [0, 3]
+        descriptor: "No evidence anything shipped. Roles read as coordination, documentation, or 'supported' work with no delivered product."
+        example: "Assisted the product team with backlog grooming and meeting notes."
+      - range: [4, 6]
+        descriptor: "Shipped something, but scope, timeline, and cross-functional role are unclear; candidate may be a passenger."
+        example: "Worked with engineering to release the notifications feature."
+      - range: [7, 8]
+        descriptor: "Owned delivery of a scoped product/area end to end, with an explicit tradeoff or descope call and a shipped result."
+        example: "Owned the payments roadmap; cut 2 of 6 planned methods to hit the Q3 launch, shipping to 200K users on time."
+      - range: [9, 10]
+        descriptor: "Drove a multi-team roadmap through real constraints (deadline, tech debt, conflicting asks) with named tradeoffs and a shipped, measured outcome."
+        example: "Sequenced a 3-squad checkout rebuild; deferred wallet support to unblock launch, shipped in 5 mo, 0 rollbacks, +14% conversion."
+    evidence_required: "State what shipped and the specific tradeoff/prioritization decision the candidate made, or note its absence."
+  - id: influence_leadership
+    label: "Influence & leadership"
+    measures: "Did the candidate drive alignment WITHOUT authority across eng, design, and stakeholders — not just attend meetings?"
+    bands:
+      - range: [0, 4]
+        descriptor: "Solo or purely-assigned work; no sign of moving others. 'Collaborated' used with no stake or outcome."
+        example: "Collaborated with cross-functional teams on various product initiatives."
+      - range: [5, 7]
+        descriptor: "Coordinated across functions and communicated status, but no evidence of changing a decision or resolving a conflict."
+        example: "Coordinated between engineering and design to keep the project on track."
+      - range: [8, 9]
+        descriptor: "Built a case that changed a specific decision or resolved a real disagreement across teams, with the outcome stated."
+        example: "Aligned eng and legal on a phased rollout by quantifying risk, unblocking a launch stalled for 6 weeks."
+      - range: [10, 10]
+        descriptor: "Influenced up and across (leadership + peer teams) to reprioritize or secure resources, with measurable downstream impact."
+        example: "Convinced leadership to reprioritize the retention bet over a new-market push with a cohort model; +8pts M3 retention."
+    evidence_required: "Describe the decision the candidate changed and who they influenced, or state that only coordination is shown."
+  - id: communication_clarity
+    label: "Communication & clarity"
+    measures: "Is the writing crisp, specific product prose — and is the resume cleanly ATS-parseable (standard sections, no tables/graphics)?"
+    bands:
+      - range: [0, 3]
+        descriptor: "Buzzword soup or unparseable layout (multi-column, tables, graphics). Bullets bury the point; hard to tell what the candidate did."
+        example: "Synergized cross-functional stakeholder ecosystems to drive holistic value-add outcomes."
+      - range: [4, 6]
+        descriptor: "Understandable but wordy or generic; passive voice, weak verbs, inconsistent formatting; ATS-parseable but noisy."
+        example: "Was responsible for helping to improve various aspects of the user experience over time."
+      - range: [7, 8]
+        descriptor: "Clear, active, specific bullets in a clean single-column layout with standard sections; easy to scan in seconds."
+        example: "Led the search-relevance revamp: shipped in 8 weeks, cut zero-result queries 27%."
+      - range: [9, 10]
+        descriptor: "Every line is tight action-plus-result prose; consistent, ATS-clean; reads like sharp product writing with no filler."
+        example: "Killed the guest-checkout gate after funnel analysis; +11% conversion, -18% support tickets, shipped in 3 weeks."
+    evidence_required: "Note the resume's parseability (layout, sections) and quote one bullet exemplifying its writing quality."
+red_flags:
+  - id: no_moved_metrics
+    trigger: "Entire resume lists features shipped with zero business/user metrics that moved."
+    note: "Top rejection reason for PM resumes — reads as a ticket-closer, not a product owner."
+  - id: spec_taker_only
+    trigger: "No discovery, user contact, or data anywhere; every project reads as executing a handed-down spec."
+    note: "Signals a project coordinator, not a PM who decides."
+  - id: perpetual_we_no_i
+    trigger: "'We' and 'the team' throughout with no isolable individual contribution or decision."
+    note: "Impossible to tell what the candidate actually owned; probe hard in screen."
+  - id: ats_unparseable_layout
+    trigger: "Multi-column, table-based, or graphic-heavy layout that mangles in plain-text parsing."
+    note: "Risks silent rejection before a human ever reads it."
+  - id: title_scope_mismatch
+    trigger: "'Product Manager' title but bullets are pure delivery/QA/support with no product decisions."
+    note: "Inflated title; recalibrate seniority to the evidence, not the label."
+scope_signals_for_pms:
+  - "Product/surface owned + user or transaction scale (MAU, GMV, request volume)."
+  - "Metric owned with a baseline (activation, retention, conversion, revenue) — not features shipped."
+  - "Decision authority: what the candidate chose to build/cut and why, not what they were assigned."
+verdict_thresholds:
+  - range: [0, 4]
+    disposition: "Reject — reads as a feature-shipper or coordinator, no owned outcomes."
+  - range: [5, 6]
+    disposition: "Borderline — some signal, but needs evidence of metrics moved and decisions owned; phone screen only if pipeline is thin."
+  - range: [7, 8]
+    disposition: "Shortlist — clear outcome ownership and delivery; bring in for the loop."
+  - range: [9, 10]
+    disposition: "Strong — competitive for top PM roles; fast-track and probe for scope ceiling."

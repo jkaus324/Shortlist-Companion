@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Shortlist Companion">
+  <!-- dark canvas tile (rounded), matches the app canvas token -->
+  <rect width="32" height="32" rx="7" fill="#0d0f12"/>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="none" stroke="#2a3038"/>
+  <!-- the one scarce ember mark: an upward improve tick, the brand gesture -->
+  <path d="M9 20.5 L15 13.5 L19 17 L23.5 10.5"
+        fill="none" stroke="#ff6b2c" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="23.5" cy="10.5" r="2" fill="#ff6b2c"/>
+</svg>

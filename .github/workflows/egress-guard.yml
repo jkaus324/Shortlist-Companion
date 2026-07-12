@@ -1,0 +1,35 @@
+name: egress-guard
+
+# Enforces the privacy guarantee: the server and dashboard make no outbound
+# network calls except to the user's local Claude / localhost. If this fails,
+# something in server/ or web/src/ is trying to phone home — block the merge.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  egress-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run the egress guard
+        run: node scripts/check-egress.mjs
+
+  build-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install web deps
+        working-directory: web
+        run: npm ci || npm install
+      - name: Type-check + build dashboard
+        working-directory: web
+        run: npm run build

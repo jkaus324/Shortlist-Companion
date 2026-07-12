@@ -1,0 +1,55 @@
+# company-catalog.yaml — the curated catalog of searchable companies.
+#
+# Powers the "pick companies" UI: each entry is a known company the tool can
+# search, with its source adapter (provider), token, and a category for
+# filtering. Selecting a company copies it into data/job-boards.yaml (the user's
+# active search set). Users can also add any company not listed here.
+#
+# provider: greenhouse | lever | ashby | amazon
+#   ATS tokens verified from the board URL (boards.greenhouse.io/<token>, etc).
+#   `amazon` is a proprietary-API adapter (one entry; token unused).
+#
+# Coverage note: FAANG-style companies (Google, Meta, Apple, Microsoft) run
+# proprietary career sites NOT on these ATS providers, so they are NOT here yet
+# (except Amazon, which exposes a public API). The pluggable adapter framework
+# (scripts/search-jobs.mjs) lets more be added as working endpoints are found.
+
+companies:
+  # ── Big Tech (proprietary APIs) ──
+  - { name: "Amazon", provider: amazon, token: amazon, category: "Big Tech" }
+
+  # ── Fintech / Payments ──
+  - { name: "Stripe", provider: greenhouse, token: stripe, category: "Fintech" }
+  - { name: "Coinbase", provider: greenhouse, token: coinbase, category: "Fintech" }
+  - { name: "Robinhood", provider: greenhouse, token: robinhood, category: "Fintech" }
+  - { name: "Ramp", provider: ashby, token: ramp, category: "Fintech" }
+  - { name: "Brex", provider: greenhouse, token: brex, category: "Fintech" }
+  - { name: "Plaid", provider: lever, token: plaid, category: "Fintech" }
+  - { name: "Chime", provider: greenhouse, token: chime, category: "Fintech" }
+
+  # ── AI / ML ──
+  - { name: "OpenAI", provider: ashby, token: openai, category: "AI/ML" }
+  - { name: "Anthropic", provider: greenhouse, token: anthropic, category: "AI/ML" }
+  - { name: "Scale AI", provider: greenhouse, token: scaleai, category: "AI/ML" }
+  - { name: "Databricks", provider: greenhouse, token: databricks, category: "AI/ML" }
+
+  # ── Dev tools / Infra ──
+  - { name: "GitLab", provider: greenhouse, token: gitlab, category: "Dev Tools" }
+  - { name: "Cloudflare", provider: greenhouse, token: cloudflare, category: "Dev Tools" }
+  - { name: "Vercel", provider: greenhouse, token: vercel, category: "Dev Tools" }
+  - { name: "MongoDB", provider: greenhouse, token: mongodb, category: "Dev Tools" }
+
+  # ── Product / SaaS ──
+  - { name: "Airbnb", provider: greenhouse, token: airbnb, category: "Product/SaaS" }
+  - { name: "Dropbox", provider: greenhouse, token: dropbox, category: "Product/SaaS" }
+  - { name: "Notion", provider: ashby, token: notion, category: "Product/SaaS" }
+  - { name: "Linear", provider: ashby, token: linear, category: "Product/SaaS" }
+  - { name: "Figma", provider: greenhouse, token: figma, category: "Product/SaaS" }
+  - { name: "Instacart", provider: greenhouse, token: instacart, category: "Product/SaaS" }
+  - { name: "DoorDash", provider: greenhouse, token: doordashusa, category: "Product/SaaS" }
+  - { name: "Reddit", provider: greenhouse, token: reddit, category: "Product/SaaS" }
+  - { name: "Discord", provider: greenhouse, token: discord, category: "Product/SaaS" }
+
+  # ── Media / Consumer ──
+  - { name: "Spotify", provider: lever, token: spotify, category: "Consumer" }
+  - { name: "Netflix", provider: lever, token: netflix, category: "Consumer" }

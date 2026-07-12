@@ -1,0 +1,141 @@
+# =============================================================================
+# sde-switcher.yaml — THE MOAT
+# =============================================================================
+# This file encodes how an Amazon screener reads a service->product SDE resume.
+# It is applied as DATA by prompts/score.md. The code never hardcodes judgment;
+# all judgment lives here so it can be tuned without touching prompts or code.
+#
+# >>> PLACEHOLDER CONTENT <<<
+# Everything below marked `PLACEHOLDER` is a structurally-correct STAND-IN written
+# from general screener knowledge. Jatin replaces the band text, weights, red
+# flags, and examples with his real 1:1 / Amazon-screener judgment. The SCHEMA
+# (ids, fields, structure) is what the prompts + validator depend on — keep that;
+# change the content.
+# =============================================================================
+
+meta:
+  id: sde-switcher
+  persona: "Indian SDE-1/2 (1-5 yrs), service company -> product company switch"
+  scale: 10                      # every dimension scored 0-10
+  version: 0-placeholder
+
+# Weights must sum to 1.0. Overall score = round(sum(dim_score * weight)).
+# PLACEHOLDER weights — Jatin sets the real priorities.
+weights:
+  impact_quantification: 0.30    # PLACEHOLDER: numbers, outcomes, magnitude
+  scope_ownership: 0.25          # PLACEHOLDER: what THEY owned vs team
+  technical_depth: 0.20          # PLACEHOLDER: real engineering vs tool-listing
+  communication_clarity: 0.15    # PLACEHOLDER: signal density, no duty-verbs
+  ats_hygiene: 0.10              # PLACEHOLDER: parseability, structure
+
+# Each dimension: what it measures, banded descriptors with concrete examples,
+# and the evidence the score prompt MUST cite.
+dimensions:
+  - id: impact_quantification
+    label: "Impact & quantification"
+    measures: "Does each bullet show a measurable outcome, not an activity?"
+    bands:                       # PLACEHOLDER band text — replace with real screener language
+      - range: [0, 3]
+        descriptor: "Activity-only. 'Worked on X'. No numbers, no outcomes."
+        example: "Worked on backend APIs for the billing module."
+      - range: [4, 6]
+        descriptor: "Some outcomes named but unquantified or team-attributed."
+        example: "Improved the performance of the billing service."
+      - range: [7, 8]
+        descriptor: "Most bullets quantified with credible, self-attributed metrics."
+        example: "Cut billing reconciliation from 6h to 40m for the finance team."
+      - range: [9, 10]
+        descriptor: "Every bullet quantified; magnitude is product-company-relevant."
+        example: "Cut p99 checkout latency 320ms->90ms across 12M daily requests."
+    evidence_required: "Quote the weakest and strongest bullet you found."
+
+  - id: scope_ownership
+    label: "Scope & ownership"
+    measures: "Can the screener tell what THIS person owned vs what the team shipped?"
+    bands:                       # PLACEHOLDER
+      - range: [0, 3]
+        descriptor: "Pure team language. 'Part of the team that…'. No individual ownership."
+        example: "Part of the team that migrated to microservices."
+      - range: [4, 6]
+        descriptor: "Mixed; some individual contribution but ownership boundary is fuzzy."
+        example: "Contributed to the payments migration."
+      - range: [7, 8]
+        descriptor: "Clear end-to-end ownership of at least one component."
+        example: "Owned the idempotency layer for the payments migration."
+      - range: [9, 10]
+        descriptor: "Ownership + cross-functional scope (drove decisions, not just code)."
+        example: "Owned idempotency design; aligned 3 teams on the retry contract."
+    evidence_required: "Quote the clearest ownership signal (or note its absence)."
+
+  - id: technical_depth
+    label: "Technical depth"
+    measures: "Real engineering judgment vs a keyword/tool inventory."
+    bands:                       # PLACEHOLDER
+      - range: [0, 3]
+        descriptor: "Skills-list resume. Tools named, no problems solved."
+      - range: [4, 6]
+        descriptor: "Problems mentioned but not the hard part or the tradeoff."
+      - range: [7, 8]
+        descriptor: "Names the actual technical challenge and the decision made."
+      - range: [9, 10]
+        descriptor: "Depth + tradeoff reasoning a product-company bar-raiser respects."
+    evidence_required: "Quote the most/least technical claim."
+
+  - id: communication_clarity
+    label: "Communication & clarity"
+    measures: "Signal density. Duty-verbs, buzzwords, and filler drag this down."
+    bands:                       # PLACEHOLDER
+      - range: [0, 3]
+        descriptor: "Dense with 'responsible for', 'worked on', buzzwords."
+      - range: [4, 6]
+        descriptor: "Some strong verbs, some filler."
+      - range: [7, 8]
+        descriptor: "Outcome-first bullets, minimal filler."
+      - range: [9, 10]
+        descriptor: "Every line earns its place; a screener gets it in one pass."
+    evidence_required: "Quote a duty-verb / buzzword instance, or confirm none."
+
+  - id: ats_hygiene
+    label: "ATS hygiene"
+    measures: "Will an ATS parse this cleanly?"
+    bands:                       # PLACEHOLDER
+      - range: [0, 3]
+        descriptor: "Two-column, tables, graphics, non-standard fonts — parse hazard."
+      - range: [4, 6]
+        descriptor: "Mostly clean with one or two risky elements."
+      - range: [7, 10]
+        descriptor: "Single-column, standard sections, parses cleanly."
+    evidence_required: "Name any layout element that risks ATS parsing."
+
+# Instant red flags the screener reacts to regardless of score.
+# PLACEHOLDER — Jatin's real 10-second rejection triggers go here.
+red_flags:
+  - id: no_metrics
+    trigger: "Zero quantified bullets in the whole resume."
+    note: "The single most common service->product rejection reason."
+  - id: team_only_language
+    trigger: "Every achievement is 'we'/'team' with no 'I owned'."
+  - id: two_column_layout
+    trigger: "Multi-column layout likely to break ATS parsing."
+  - id: skills_soup
+    trigger: "A 20+ item skills list with no evidence any were used deeply."
+
+# What 'scope' credibly looks like for a service-company engineer.
+# PLACEHOLDER — Jatin's real guidance for THIS persona.
+scope_signals_for_service_engineers:
+  - "Client/product served + user or transaction scale."
+  - "A component you owned end-to-end, even inside a client project."
+  - "A decision you drove, not just a ticket you closed."
+  - "Production ownership: on-call, incidents, SLAs."
+
+# Verdict thresholds map overall score -> screener disposition.
+# PLACEHOLDER.
+verdict_thresholds:
+  - range: [0, 4]
+    disposition: "Reject — reads as an undifferentiated generalist."
+  - range: [5, 6]
+    disposition: "Borderline — needs the deep-dive to surface real impact."
+  - range: [7, 8]
+    disposition: "Shortlist-worthy for most product companies."
+  - range: [9, 10]
+    disposition: "Strong — competitive at top-tier product companies."

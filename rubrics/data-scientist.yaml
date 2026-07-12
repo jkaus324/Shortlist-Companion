@@ -1,0 +1,124 @@
+meta:
+  id: data-scientist
+  persona: "Staff DS/ML hiring screener reading for a 1-5 yr Data Scientist / ML role: skeptical of notebooks, hunimpressed by library lists, hunts for deployed models that moved a metric"
+  scale: 10
+  version: 1-draft
+weights:
+  modeling_rigor: 0.25
+  experimentation: 0.20
+  production_impact: 0.25
+  technical_depth: 0.15
+  communication_hygiene: 0.15
+dimensions:
+  - id: modeling_rigor
+    label: "Modeling rigor & validation"
+    measures: "Did they pick the right method for the problem and validate it honestly (baseline, held-out eval, no leakage/overfit) rather than just 'trained a model'?"
+    bands:
+      - range: [0, 3]
+        descriptor: "Just names an algorithm. No baseline, no eval metric, no train/test discipline. Reads like a tutorial."
+        example: "Built a machine learning model using Random Forest to predict churn."
+      - range: [4, 6]
+        descriptor: "Names a task-appropriate metric but no baseline or validation strategy; picks defaults without justifying the choice."
+        example: "Trained an XGBoost churn model achieving 0.87 AUC on the test set."
+      - range: [7, 8]
+        descriptor: "Beats a stated baseline, uses a defensible split/CV, and the metric fits the business cost (precision@k, calibration, recall on rare class)."
+        example: "Beat logistic-regression baseline (0.78->0.86 PR-AUC) with time-based CV to prevent leakage on 2M churn events."
+      - range: [9, 10]
+        descriptor: "Method choice justified against alternatives, leakage/overfit explicitly guarded, and eval mirrors deployment conditions (temporal holdout, drift check, cost-weighted metric)."
+        example: "Chose monotonic GBM over deep net for auditability; temporal holdout + PSI drift monitor cut false-churn cost 22% vs prior model."
+    evidence_required: "Name one bullet showing a baseline or validation choice, and flag any model bullet with no metric at all."
+  - id: experimentation
+    label: "Experimentation & statistical validity"
+    measures: "Can they design/read an experiment or causal analysis — A/B tests, power, causal inference — not just report offline accuracy?"
+    bands:
+      - range: [0, 3]
+        descriptor: "No experiments or causal reasoning anywhere. Correlation stated as impact; 'analyzed data' with no test."
+        example: "Analyzed user data and found that the new feature increased engagement."
+      - range: [4, 6]
+        descriptor: "Ran A/B tests but reports only the lift, no significance, sample size, or guardrail metrics."
+        example: "Ran A/B test on new recommendation widget; variant increased clicks by 8%."
+      - range: [7, 8]
+        descriptor: "Reports effect size WITH significance/CI, sizes the test, and watches guardrails; distinguishes correlation from causation."
+        example: "Sized A/B test for 80% power; +3.1% conversion (p<0.01, CI [1.8,4.4]) with no latency guardrail regression."
+      - range: [9, 10]
+        descriptor: "Handles the hard cases: causal inference under confounding, interference/network effects, sequential testing, or CUPED variance reduction — and knows when a clean A/B is impossible."
+        example: "Used diff-in-diff with synthetic control where randomization was infeasible; CUPED cut variance 40%, detecting a 0.6% GMV lift."
+    evidence_required: "Quote the strongest experiment bullet and state whether it reports significance or just a raw lift."
+  - id: production_impact
+    label: "Production impact & deployment"
+    measures: "Did models actually ship and move a business metric, or do they live only in notebooks and slide decks?"
+    bands:
+      - range: [0, 4]
+        descriptor: "Everything is exploratory/notebook work. No model in production, no user or dollar impact named."
+        example: "Developed a demand forecasting model in a Jupyter notebook and presented findings to stakeholders."
+      - range: [5, 6]
+        descriptor: "Something shipped but impact is vague, unquantified, or purely offline ('improved accuracy') with no downstream metric."
+        example: "Deployed a fraud model to production that improved detection accuracy."
+      - range: [7, 8]
+        descriptor: "Model in production serving real traffic with a credible, self-attributed business metric and rough scale."
+        example: "Shipped ranking model serving 500K daily sessions; +6% add-to-cart, held for two quarters post-launch."
+      - range: [9, 10]
+        descriptor: "Owned the full lifecycle to durable, quantified business impact at meaningful scale, with monitoring/retraining and a revenue/cost line."
+        example: "Owned pricing model end-to-end (serving 40M req/day); automated retraining + drift alerts drove $4.1M incremental annual margin."
+    evidence_required: "State whether any model reached production and quote the single strongest deployed-impact bullet."
+  - id: technical_depth
+    label: "Technical & ML engineering craft"
+    measures: "Real depth in feature engineering, data pipelines, scaling, and MLOps versus name-dropping frameworks?"
+    bands:
+      - range: [0, 3]
+        descriptor: "A library laundry list with no craft behind it. Tools named, never applied to a decision."
+        example: "Skills: Python, pandas, scikit-learn, TensorFlow, PyTorch, Spark, SQL, AWS."
+      - range: [4, 6]
+        descriptor: "Uses tools on real work but stays at the API surface — no scale, no pipeline, no engineering tradeoff described."
+        example: "Used PySpark to process large datasets and trained models with scikit-learn."
+      - range: [7, 8]
+        descriptor: "Shows genuine craft: engineered features that mattered, handled data volume, or built a reproducible pipeline with a stated tradeoff."
+        example: "Engineered session-level features cutting cold-start error 15%; batch pipeline on Spark processed 3TB/day within SLA."
+      - range: [9, 10]
+        descriptor: "Deep systems craft: feature stores, real-time serving, distributed training, latency/cost budgets, or CI/CD for models with explicit tradeoffs."
+        example: "Built feature store + online serving at p99<30ms; distributed training cut cycle 9h->40m, enabling daily retrains under cost budget."
+    evidence_required: "Distinguish a genuine engineering bullet from any skills-list-only claim and quote both."
+  - id: communication_hygiene
+    label: "Communication & resume hygiene"
+    measures: "Can they explain modeling to non-experts, and is the resume clean, parseable, and free of ATS-breaking clutter?"
+    bands:
+      - range: [0, 3]
+        descriptor: "Jargon soup or unreadable layout: tables/columns that break ATS, undefined acronyms, no through-line from problem to result."
+        example: "Leveraged SOTA transformer-based DL architectures for NLP synergies across the org."
+      - range: [4, 6]
+        descriptor: "Understandable but inconsistent — mixes tech jargon with plain language unevenly; formatting mostly parseable with minor clutter."
+        example: "Built an NLP model to classify support tickets, improving routing efficiency."
+      - range: [7, 8]
+        descriptor: "Clear problem->method->impact narrative a PM could follow; consistent, single-column, ATS-safe formatting."
+        example: "Cut support ticket misrouting 30% by auto-classifying intent, saving agents ~200 hrs/month."
+      - range: [9, 10]
+        descriptor: "Every bullet translates technical work into stakeholder value effortlessly; immaculate, scannable, zero parse risk."
+        example: "Replaced manual triage with an intent classifier: -30% misroutes, -200 agent-hrs/mo, rolled out to 3 support centers."
+    evidence_required: "Note any ATS-breaking formatting and quote the clearest and the most jargon-heavy bullet."
+red_flags:
+  - id: notebook_only
+    trigger: "No model ever reached production — all work is EDA, notebooks, or Kaggle/coursework."
+    note: "Common for bootcamp/new grads; caps production_impact and usually the verdict."
+  - id: leakage_or_no_validation
+    trigger: "Suspiciously high metrics (99% accuracy) with no mention of held-out eval, baseline, or class balance."
+    note: "Strong signal of data leakage or evaluating on the training set."
+  - id: correlation_as_causation
+    trigger: "Claims a feature/model 'increased' a metric with no experiment, control, or causal design behind it."
+  - id: library_list_as_depth
+    trigger: "Depth is asserted only through a long tools/skills list with no bullet showing the tool applied to a decision."
+  - id: unattributed_impact
+    trigger: "Big metrics with no scale, timeframe, or 'I' vs 'we' clarity — impossible to tell what the candidate personally did."
+scope_signals_for_ds:
+  - "Domain + data scale (rows, events/day, or model QPS) the work operated at."
+  - "Whether the model served live traffic vs. was a one-off analysis."
+  - "A business metric (revenue, cost, conversion, retention) tied to the model, not just offline accuracy."
+  - "Ownership of the ML lifecycle: data -> features -> training -> deployment -> monitoring/retraining."
+verdict_thresholds:
+  - range: [0, 4]
+    disposition: "Reject — notebook-only or tutorial-level; no evidence of shipped, validated modeling."
+  - range: [5, 6]
+    disposition: "Borderline — real work but unquantified impact or thin validation; screen with a modeling deep-dive."
+  - range: [7, 8]
+    disposition: "Shortlist — deployed models, honest validation, and business impact. Solid mid-level DS."
+  - range: [9, 10]
+    disposition: "Strong — owns lifecycle to durable, quantified impact with rigor; competitive at top ML teams."

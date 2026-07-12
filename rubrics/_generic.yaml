@@ -1,0 +1,148 @@
+# =============================================================================
+# _generic.yaml — role-agnostic backbone for JD-TARGET scoring
+# =============================================================================
+# NOT a selectable role profile (the leading `_` excludes it from the picker).
+# Used when the user scores against a SPECIFIC pasted job description: the score
+# prompt applies these general "does this resume clear a screener's bar" bands
+# AND layers the JD's own must-haves on top (that JD-specific judgment comes
+# from the JD text handed to the prompt, not from this file). The five
+# dimensions here are the cross-role fundamentals every screener reads for.
+# =============================================================================
+
+meta:
+  id: _generic
+  label: "Job description (targeted)"
+  persona: "Any role — scored against a specific job description the user pasted"
+  scale: 10
+  version: "1"
+
+# Weights sum to 1.0. Overall = round(sum(dim_score * weight)).
+# jd_alignment carries the most weight — in JD mode, matching the actual posting
+# is the point.
+weights:
+  jd_alignment: 0.35            # does the resume evidence the JD's stated requirements?
+  impact_quantification: 0.25   # measurable outcomes, not activities
+  scope_ownership: 0.15         # what THIS person owned vs the team
+  communication_clarity: 0.15   # signal density, no duty-verbs/filler
+  ats_hygiene: 0.10             # parses cleanly
+
+dimensions:
+  - id: jd_alignment
+    label: "Alignment to the job description"
+    measures: "Does the resume show evidence for the specific must-haves this JD names (skills, domain, seniority, responsibilities)?"
+    bands:
+      - range: [0, 3]
+        descriptor: "Off-target. Few or none of the JD's core requirements are evidenced; reads as a different role."
+        example: "JD wants payments + Java at scale; resume is all frontend prototypes, no backend or domain."
+      - range: [4, 6]
+        descriptor: "Partial. Some must-haves met, but key ones are missing, unproven, or only keyword-present."
+        example: "Lists 'Kafka, Spark' in a skills bar but no bullet shows either used to solve a problem the JD cares about."
+      - range: [7, 8]
+        descriptor: "Strong. Most core must-haves are met with real evidence; the reader can see why this person fits."
+        example: "JD wants event-driven systems; resume owns a bullet on a Kafka pipeline processing 5M events/day."
+      - range: [9, 10]
+        descriptor: "Tailored. Every core must-have evidenced with credible, quantified, self-attributed proof; obvious shortlist."
+        example: "Each JD requirement maps to a specific, quantified, owned achievement on the resume."
+    evidence_required: "Name the JD's most important met requirement (quote the resume proof) and its most important unmet one."
+
+  - id: impact_quantification
+    label: "Impact & quantification"
+    measures: "Does each bullet show a measurable outcome, not just an activity?"
+    bands:
+      - range: [0, 3]
+        descriptor: "Activity-only. 'Worked on X'. No numbers, no outcomes."
+        example: "Responsible for maintaining the reporting module."
+      - range: [4, 6]
+        descriptor: "Some outcomes named but unquantified or team-attributed."
+        example: "Improved the reliability of the reporting pipeline."
+      - range: [7, 8]
+        descriptor: "Most bullets quantified with credible, self-attributed metrics."
+        example: "Cut report generation from 4h to 25m for a 200-person org."
+      - range: [9, 10]
+        descriptor: "Every bullet quantified; magnitude is clearly relevant to the target role."
+        example: "Reduced infra cost 38% ($240k/yr) by right-sizing a 60-node cluster."
+    evidence_required: "Quote the weakest and strongest bullet you found."
+
+  - id: scope_ownership
+    label: "Scope & ownership"
+    measures: "Can the screener tell what THIS person owned versus what the team shipped?"
+    bands:
+      - range: [0, 3]
+        descriptor: "Pure team language. 'Part of the team that…'. No individual ownership."
+        example: "Part of the team that launched the new platform."
+      - range: [4, 6]
+        descriptor: "Mixed; some individual contribution but the ownership boundary is fuzzy."
+        example: "Contributed to the platform migration."
+      - range: [7, 8]
+        descriptor: "Clear end-to-end ownership of at least one meaningful component."
+        example: "Owned the notification service end-to-end, from design to on-call."
+      - range: [9, 10]
+        descriptor: "Ownership plus cross-functional scope — drove decisions, not just tickets."
+        example: "Owned notification design; aligned 3 teams on the delivery-guarantee contract."
+    evidence_required: "Quote the clearest ownership signal, or note its absence."
+
+  - id: communication_clarity
+    label: "Communication & clarity"
+    measures: "Signal density. Duty-verbs, buzzwords, and filler drag this down."
+    bands:
+      - range: [0, 3]
+        descriptor: "Dense with 'responsible for', 'worked on', and buzzwords."
+        example: "Responsible for various tasks related to the product lifecycle."
+      - range: [4, 6]
+        descriptor: "Some strong outcome-first verbs, some filler."
+        example: "Handled the migration and helped improve performance."
+      - range: [7, 8]
+        descriptor: "Outcome-first bullets, minimal filler; a screener gets it fast."
+        example: "Migrated 40 services to containers, cutting deploy time 70%."
+      - range: [9, 10]
+        descriptor: "Every line earns its place; the whole resume reads in one clean pass."
+        example: "Each bullet leads with an outcome and a number; zero filler."
+    evidence_required: "Quote a duty-verb / buzzword instance, or confirm there are none."
+
+  - id: ats_hygiene
+    label: "ATS hygiene"
+    measures: "Will an applicant tracking system parse this cleanly?"
+    bands:
+      - range: [0, 3]
+        descriptor: "Two-column, tables, graphics, or non-standard fonts — a parse hazard."
+        example: "Skills and experience laid out in a two-column table with icons."
+      - range: [4, 6]
+        descriptor: "Mostly clean with one or two risky elements."
+        example: "Single column but a header graphic holds the contact info."
+      - range: [7, 10]
+        descriptor: "Single-column, standard sections, parses cleanly."
+        example: "Plain single-column layout, standard section headings, no tables."
+    evidence_required: "Name any layout element that risks ATS parsing, or confirm it is clean."
+
+# Instant red flags a screener reacts to regardless of score.
+red_flags:
+  - id: off_target
+    trigger: "The resume evidences almost none of the JD's core requirements."
+    note: "In JD mode this is the fastest reject — right resume, wrong job."
+  - id: no_metrics
+    trigger: "Zero quantified bullets in the whole resume."
+  - id: team_only_language
+    trigger: "Every achievement is 'we'/'team' with no 'I owned'."
+  - id: keyword_only_match
+    trigger: "Requirements appear only in a skills list, never proven in a bullet."
+    note: "Keyword-present but evidence-absent — screeners see through this."
+  - id: two_column_layout
+    trigger: "Multi-column layout likely to break ATS parsing."
+
+# What credible alignment looks like when scoring against a specific JD.
+alignment_signals:
+  - "A bullet that proves a JD must-have with a quantified, owned outcome."
+  - "Domain overlap: the resume worked in (or adjacent to) the JD's problem space."
+  - "Seniority match: scope of ownership matches the level the JD is hiring for."
+  - "The JD's top 3 requirements each map to a distinct piece of resume evidence."
+
+# Verdict thresholds map overall score → screener disposition (JD-relative).
+verdict_thresholds:
+  - range: [0, 4]
+    disposition: "Reject — not aligned to this role; a different posting would fit better."
+  - range: [5, 6]
+    disposition: "Borderline — some fit, but key requirements are unproven on paper."
+  - range: [7, 8]
+    disposition: "Shortlist-worthy for this role — the core requirements are evidenced."
+  - range: [9, 10]
+    disposition: "Strong match — reads as tailored to this exact posting."
